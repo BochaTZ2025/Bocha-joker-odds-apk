@@ -1,0 +1,6 @@
+{
+  "name": "Bocha Odds",
+  "description": "Daily football odds, verified sure codes, AI betting slip analyzer, and admin tips manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

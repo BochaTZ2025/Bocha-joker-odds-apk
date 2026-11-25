@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Bocha Odds</string>
+    <string name="brand_banner_title">BIG BOCHA JOKER ODDS TIPS</string>
+    <string name="community_brand_default">BOCHA COMMUNITY</string>
+    <string name="cd_open_menu">Open navigation menu</string>
+    <string name="cd_refresh_tips">Refresh current tips</string>
+    <string name="cd_close_dialog">Close dialog</string>
+    <string name="cd_sponsored_banner">Sponsored partner banner</string>
+    <string name="cd_slip_preview">Selected betting slip photo preview</string>
+    <string name="cd_toggle_password">Toggle password visibility</string>
+    <string name="cd_dismiss_promo">Dismiss promo bar</string>
+    <string name="cd_copy_code">Copy booking code</string>
+    <string name="cd_share_code">Share booking code</string>
+    <string name="cd_open_bookmaker">Open bookmaker link</string>
+    <string name="footer_good_luck">Good luck • More Winning to Come</string>
+    <string name="footer_sure_codes">Copy code directly and load in your bookmaker app • Verified Slips</string>
+    <string name="loading_odds">Loading today\'s odds…</string>
+    <string name="empty_tips">No active tips available today. Check back soon.</string>
+    <string name="empty_sure_codes">No sure codes available right now.</string>
+</resources>

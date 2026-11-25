@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIG BOCHA JOKER ODDS TIPS</title>
+  <meta name="description" content="Daily football odds, verified sure codes, AI betting slip analyzer, and admin tips manager." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <style>
+    :root {
+      --bg-image-url: url('https://user25140.na.imgto.link/public/20260825/1001098082.avif');
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 10px 6px 72px 6px;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: var(--bg-image-url, url('https://user25140.na.imgto.link/public/20260825/1001098082.avif'));
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transition: background-image 0.5s ease-in-out;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.13);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .font-mono-tabular {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 99999;
+      max-width: 300px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #2a9d00;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .toast-box.error {
+      background: #ef4444;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 570px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 6px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #4ade80;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .action-pill-btn {
+      background: rgba(18, 18, 18, 0.85);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+      transition: all 0.2s ease;
+    }
+
+    .action-pill-btn:hover {
+      background: #2a9d00;
+      color: #ffffff;
+      border-color: #4ade80;
+    }
+
+    .action-pill-btn.primary {
+      background: #2a9d00;
+      color: #ffffff;
+      border-color: rgba(74, 222, 128, 0.5);
+    }
+
+    .action-pill-btn.primary:hover {
+      filter: brightness(1.15);
+    }
+
+    /* Sponsored Banner */
+    .ad-container {
+      width: 100%;
+      max-width: 570px;
+      margin: 4px 0 10px 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ad-label {
+      font-size: 8.5px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      display: block;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .ad-container a {
+      display: block;
+      width: 100%;
+      height: 100px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .ad-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .ad-container a:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Section Tabs Bar */
+    .tabs-bar {
+      width: 100%;
+      max-width: 570px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-chip {
+      flex-shrink: 0;
+      background: rgba(0, 0, 0, 0.62);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 1);
+    }
+
+    .tab-chip:hover {
+      border-color: #4ade80;
+      color: #4ade80;
+    }
+
+    .tab-chip.active {
+      background: #2a9d00;
+      color: #ffffff;
+      border-color: #4ade80;
+      box-shadow: 0 2px 8px rgba(42, 157, 0, 0.55);
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 570px;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 12px;
+      padding: 14px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1.card-title {
+      text-align: center;
+      color: #4ade80;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 1);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .date-pill {
+      display: inline-block;
+      background: #2a9d00;
+      color: #ffffff;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 2px 7px rgba(42, 157, 0, 0.5);
+    }
+
+    .odds-pill {
+      display: inline-block;
+      background: rgba(42, 157, 0, 0.9);
+      color: #ffffff;
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 2px 7px rgba(42, 157, 0, 0.45);
+    }
+
+    .bulk-action-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .bulk-copy-btn {
+      background: linear-gradient(90deg, #2a9d00 0%, #22c55e 100%);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(34, 197, 94, 0.4);
+      transition: all 0.2s;
+    }
+
+    .bulk-copy-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+
+    /* Table */
+    .table-responsive {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      background: rgba(0, 0, 0, 0.58);
+    }
+
+    th:nth-child(1), td:nth-child(1) { width: 36%; }
+    th:nth-child(2), td:nth-child(2) { width: 24%; }
+    th:nth-child(3), td:nth-child(3) { width: 12%; }
+    th:nth-child(4), td:nth-child(4) { width: 28%; }
+
+    th, td {
+      padding: 7px 3px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.15;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 1);
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    th {
+      background: rgba(42, 157, 0, 0.92);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 3px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .match-cell {
+      text-align: left;
+      padding-left: 6px;
+    }
+
+    .league-tag {
+      display: block;
+      font-size: 8.5px;
+      color: #4ade80;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .match-teams {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .bookmaker-branding {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-won { color: #4ade80; font-weight: 800; }
+    .status-lost { color: #ef4444; font-weight: 800; }
+    .status-pending { color: #ffb020; font-weight: 700; }
+
+    .section-divider-row td {
+      background: rgba(74, 222, 128, 0.18);
+      color: #4ade80;
+      font-weight: 800;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 6px;
+      border-top: 1px solid rgba(74, 222, 128, 0.4);
+      border-bottom: 1px solid rgba(74, 222, 128, 0.4);
+    }
+
+    .infeed-ad-row td {
+      background: rgba(234, 179, 8, 0.12);
+      border-top: 1px dashed rgba(234, 179, 8, 0.5);
+      border-bottom: 1px dashed rgba(234, 179, 8, 0.5);
+      padding: 10px 6px;
+    }
+
+    .infeed-ad-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .infeed-ad-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fef08a;
+    }
+
+    .infeed-ad-btn {
+      background: linear-gradient(90deg, #eab308 0%, #ca8a04 100%);
+      color: #000000;
+      font-weight: 800;
+      font-size: 10px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      text-shadow: none;
+    }
+
+    /* Booking Codes Box */
+    .booking-box {
+      margin-top: 12px;
+      background: rgba(11, 17, 32, 0.82);
+      border: 1px dashed rgba(74, 222, 128, 0.45);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .booking-main-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .booking-code-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: #4ade80;
+    }
+
+    .multi-codes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .multi-code-card {
+      background: rgba(22, 32, 50, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .copy-btn, .share-btn, .link-btn {
+      background: #2a9d00;
+      border: none;
+      color: #ffffff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .share-btn {
+      background: #25D366;
+    }
+
+    .link-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .copy-btn:hover, .share-btn:hover, .link-btn:hover {
+      filter: brightness(1.18);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: #f1f5f9;
+      line-height: 1.35;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 1);
+    }
+
+    /* Sidebar */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(3px);
+      z-index: 998;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 300px;
+      height: 100%;
+      background: linear-gradient(180deg, #121619 0%, #080a0b 100%);
+      border-right: 1px solid rgba(74, 222, 128, 0.25);
+      box-shadow: 5px 0 25px rgba(0, 0, 0, 0.9);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      transition: left 0.3s ease-in-out;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    .sidebar-header {
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.4);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #4ade80;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .sidebar-menu {
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .menu-section-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      margin: 8px 4px 4px 4px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .sidebar-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+
+    .sidebar-item.active {
+      background: linear-gradient(90deg, #2a9d00 0%, #1e7500 100%);
+      color: #ffffff;
+      border-color: rgba(74, 222, 128, 0.5);
+    }
+
+    .community-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(74, 222, 128, 0.2);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .community-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .community-link.wa-channel { background: rgba(37, 211, 102, 0.15); border: 1px solid rgba(37, 211, 102, 0.3); color: #25D366; }
+    .community-link.wa-group { background: rgba(37, 211, 102, 0.1); border: 1px solid rgba(37, 211, 102, 0.2); color: #4ade80; }
+    .community-link.telegram { background: rgba(0, 136, 204, 0.15); border: 1px solid rgba(0, 136, 204, 0.3); color: #38bdf8; }
+
+    /* Sticky Bottom Bar */
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: rgba(15, 23, 42, 0.95);
+      border-top: 1px solid rgba(74, 222, 128, 0.4);
+      backdrop-filter: blur(8px);
+      z-index: 990;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.8);
+    }
+
+    .sticky-bar-wrapper {
+      width: 100%;
+      max-width: 570px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-bar-btn {
+      background: #22c55e;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* Modals & Admin Panel */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #0f172a;
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      color: #ffffff;
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.25);
+    }
+
+    .admin-card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 18px;
+      color: #ffffff;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: #4ade80;
+    }
+
+    .btn-green {
+      background: #2a9d00;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-green:hover {
+      filter: brightness(1.15);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .loader-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(74, 222, 128, 0.2);
+      border-top-color: #4ade80;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 8px 4px 66px 4px; }
+      .container { padding: 12px 6px; border-radius: 10px; background: rgba(0, 0, 0, 0.52); }
+      h1.card-title { font-size: 17px; }
+      th, td { font-size: 9.5px; padding: 6px 2px; line-height: 1.1; }
+      .ad-container a { height: 90px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toastBox" class="toast-box hidden"></div>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <button id="brandHomeBtn" type="button" class="brand-title">
+      <i class="fa-solid fa-crown"></i>
+      <span>BIG BOCHA JOKER ODDS TIPS</span>
+    </button>
+
+    <div class="top-bar-actions">
+      <button id="openMenuBtn" type="button" class="action-pill-btn" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <button id="refreshTabBtn" type="button" class="action-pill-btn" aria-label="Refresh">
+        <i id="refreshIcon" class="fa-solid fa-rotate-right"></i>
+      </button>
+      <button id="headerSuggestBtn" type="button" class="action-pill-btn hidden">
+        <i class="fa-solid fa-lightbulb"></i> Suggest
+      </button>
+      <button id="headerAdminBtn" type="button" class="action-pill-btn primary hidden">
+        <i class="fa-solid fa-shield-halved"></i> Admin
+      </button>
+      <button id="headerSignOutBtn" type="button" class="action-pill-btn hidden">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+      <button id="headerAuthBtn" type="button" class="action-pill-btn primary">
+        <i class="fa-solid fa-user-plus"></i> Sign In
+      </button>
+    </div>
+  </div>
+
+  <!-- Sponsored Partner Banner -->
+  <div id="sponsoredBannerWrap" class="ad-container hidden">
+    <span class="ad-label">Sponsored Partner</span>
+    <a id="sponsoredBannerLink" href="#" target="_blank" rel="noopener noreferrer">
+      <img id="sponsoredBannerImg" src="" alt="Partner promo" referrerpolicy="no-referrer" />
+    </a>
+  </div>
+
+  <!-- Section Tabs -->
+  <nav id="navTabsBar" class="tabs-bar" aria-label="Tips sections"></nav>
+
+  <!-- Main Odds Card -->
+  <section class="container">
+    <h1 id="cardTitle" class="card-title">TODAY'S 5 ODDS</h1>
+
+    <div class="badge-row">
+      <span id="cardDateBadge" class="date-pill">TODAY</span>
+      <span id="cardTotalOddsBadge" class="odds-pill font-mono-tabular hidden"></span>
+    </div>
+
+    <div class="bulk-action-bar">
+      <button id="copyAllSureCodesBtn" type="button" class="bulk-copy-btn hidden">
+        <i class="fa-solid fa-copy"></i> Copy All Sure Codes
+      </button>
+      <button id="mobileSuggestBtn" type="button" class="bulk-copy-btn hidden">
+        <i class="fa-solid fa-lightbulb"></i> Suggest Match
+      </button>
+    </div>
+
+    <div id="loadingBox" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:36px 0;">
+      <div class="loader-spinner"></div>
+      <span style="font-size:11px;color:#cbd5e1;font-weight:600;">Loading today's odds...</span>
+    </div>
+
+    <div id="tableWrap" class="table-responsive hidden">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="bookingBox" class="booking-box hidden"></div>
+
+    <div id="cardFooterNote" class="footer">
+      Good luck <strong>More Winning to Come</strong>
+    </div>
+  </section>
+
+  <!-- Sidebar -->
+  <div id="sidebarBackdrop" class="sidebar-overlay hidden"></div>
+  <aside id="sidebarDrawer" class="sidebar" aria-label="Sidebar Navigation">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <i class="fa-solid fa-crown"></i>
+        <span id="sidebarBrand">BOCHA COMMUNITY</span>
+      </div>
+      <button id="closeMenuBtn" type="button" class="btn-ghost" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="menu-section-label">VIP Ticket Menu</div>
+      <div id="sidebarTabsList"></div>
+
+      <div class="menu-section-label">Community Links</div>
+      <div class="community-box">
+        <a id="linkWaChannel" href="#" target="_blank" rel="noopener noreferrer" class="community-link wa-channel">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp Channel
+        </a>
+        <a id="linkWaGroup1" href="#" target="_blank" rel="noopener noreferrer" class="community-link wa-group">
+          <i class="fa-brands fa-whatsapp"></i> VIP Group 1
+        </a>
+        <a id="linkWaGroup2" href="#" target="_blank" rel="noopener noreferrer" class="community-link wa-group">
+          <i class="fa-brands fa-whatsapp"></i> VIP Group 2
+        </a>
+        <a id="linkTelegram" href="#" target="_blank" rel="noopener noreferrer" class="community-link telegram">
+          <i class="fa-brands fa-telegram"></i> Telegram Channel
+        </a>
+      </div>
+
+      <div class="menu-section-label">Account &amp; Actions</div>
+      <div id="sidebarUserEmail" class="hidden" style="font-size:11px;color:#94a3b8;padding:4px 6px;"></div>
+      <button id="sidebarSuggestBtn" type="button" class="sidebar-item hidden">
+        <i class="fa-solid fa-lightbulb" style="color:#4ade80;"></i>
+        <span>Suggest Match to Add</span>
+      </button>
+      <button id="sidebarAdminBtn" type="button" class="sidebar-item hidden">
+        <i class="fa-solid fa-shield-halved" style="color:#ffb020;"></i>
+        <span>Admin Panel</span>
+      </button>
+      <button id="sidebarSignOutBtn" type="button" class="sidebar-item hidden">
+        <i class="fa-solid fa-right-from-bracket" style="color:#ef4444;"></i>
+        <span>Sign Out</span>
+      </button>
+      <button id="sidebarAuthBtn" type="button" class="sidebar-item active">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>Register / Sign In</span>
+      </button>
+    </div>
+
+    <div style="padding:12px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:#64748b;text-align:center;">
+      © 2026 Big Bocha Joker Tips
+    </div>
+  </aside>
+
+  <!-- Sticky Bottom Promo Bar -->
+  <div id="stickyPromoBar" class="sticky-bottom-bar">
+    <div class="sticky-bar-wrapper">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <i class="fa-solid fa-gift" style="color:#4ade80;font-size:17px;"></i>
+        <div>
+          <div style="font-size:11px;font-weight:800;color:#fff;">Exclusive Signup Bonus</div>
+          <div style="font-size:9.5px;color:#94a3b8;">Promo Code: <strong style="color:#4ade80;">BOCHA</strong></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <a id="stickyClaimLink" href="https://coldb10.com/nppkJVfx" target="_blank" rel="noopener noreferrer" class="sticky-bar-btn">CLAIM NOW</a>
+        <button id="dismissPromoBtn" type="button" class="btn-ghost" style="padding:4px 7px;" aria-label="Dismiss promo bar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Registration & Sign In Modal -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="closeAuthModalBtn" type="button" class="btn-ghost" style="position:absolute;top:12px;right:12px;border-radius:50%;width:32px;height:32px;padding:0;">✕</button>
+      <h2 id="authModalTitle" style="text-align:center;color:#4ade80;font-size:18px;font-weight:800;margin-bottom:4px;">User Registration</h2>
+      <p id="authModalSub" style="text-align:center;color:#94a3b8;font-size:11.5px;margin-bottom:14px;">Sign up with your email and password to create your member account.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(0,0,0,0.55);padding:4px;border-radius:8px;margin-bottom:14px;">
+        <button id="tabModeRegister" type="button" class="btn-green">User Registration</button>
+        <button id="tabModeLogin" type="button" class="btn-ghost">Sign In</button>
+      </div>
+
+      <form id="authForm" style="display:flex;flex-direction:column;gap:10px;">
+        <div id="authNameWrap">
+          <label style="display:block;font-size:11px;color:#cbd5e1;margin-bottom:4px;">Full Name (Optional)</label>
+          <input id="authFullName" type="text" placeholder="Enter your name" class="field-input" />
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;color:#cbd5e1;margin-bottom:4px;">Email Address</label>
+          <input id="authEmail" type="email" required placeholder="you@example.com" class="field-input" />
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;color:#cbd5e1;margin-bottom:4px;">Password</label>
+          <div style="position:relative;">
+            <input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters" class="field-input" style="padding-right:34px;" />
+            <button id="toggleAuthPwdBtn" type="button" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;cursor:pointer;"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+        <div id="authConfirmWrap">
+          <label style="display:block;font-size:11px;color:#cbd5e1;margin-bottom:4px;">Confirm Password</label>
+          <input id="authConfirmPassword" type="password" minlength="6" placeholder="Re-enter password" class="field-input" />
+        </div>
+        <p id="authErrorMsg" class="hidden" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:8px;border-radius:6px;font-size:11px;"></p>
+        <p id="authInfoMsg" class="hidden" style="background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.4);color:#4ade80;padding:8px;border-radius:6px;font-size:11px;"></p>
+        <button id="authSubmitBtn" type="submit" class="btn-green" style="width:100%;padding:11px;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Member Match Suggestion Modal -->
+  <div id="suggestModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="closeSuggestModalBtn" type="button" class="btn-ghost" style="position:absolute;top:12px;right:12px;border-radius:50%;width:32px;height:32px;padding:0;">✕</button>
+      <h2 style="text-align:center;color:#4ade80;font-size:18px;font-weight:800;margin-bottom:4px;">Suggest a Match to Add</h2>
+      <p style="text-align:center;color:#94a3b8;font-size:11.5px;margin-bottom:14px;">Send a match tip suggestion for the admin to review and publish.</p>
+
+      <form id="suggestForm" style="display:flex;flex-direction:column;gap:10px;">
+        <select id="sugTargetTab" class="field-select">
+          <option value="5-odds">Today's 5 Odds</option>
+          <option value="sure-single">Today's Sure Single Game</option>
+          <option value="10-odds">Today's 10 Odds</option>
+          <option value="rollover">Today's Rollover Tip</option>
+        </select>
+        <input id="sugLeague" type="text" placeholder="League (e.g. Premier League)" class="field-input" />
+        <input id="sugMatch" type="text" required placeholder="Match Teams (e.g. Arsenal vs Chelsea)" class="field-input" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="sugPick" type="text" required placeholder="Pick (e.g. Over 1.5)" class="field-input" />
+          <input id="sugOdds" type="text" placeholder="Odds (e.g. 1.45)" class="field-input font-mono-tabular" />
+        </div>
+        <input id="sugNote" type="text" placeholder="Reason / Note (Optional)" class="field-input" />
+        <p id="sugErrorMsg" class="hidden" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:8px;border-radius:6px;font-size:11px;"></p>
+        <p id="sugSuccessMsg" class="hidden" style="background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.4);color:#4ade80;padding:8px;border-radius:6px;font-size:11px;"></p>
+        <button id="sugSubmitBtn" type="submit" class="btn-green" style="width:100%;padding:11px;">Submit Suggestion</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Panel Overlay -->
+  <div id="adminOverlay" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="admin-card">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:12px;margin-bottom:14px;">
+        <div>
+          <h2 style="color:#4ade80;font-size:18px;font-weight:800;">BOCHA ADMIN CONSOLE</h2>
+          <div style="font-size:11px;color:#94a3b8;">boazchapile2004@gmail.com</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="adminSyncBtn" type="button" class="btn-ghost"><i class="fa-solid fa-rotate-right"></i> Sync</button>
+          <button id="adminCloseBtn" type="button" class="btn-ghost"><i class="fa-solid fa-xmark"></i> Close</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+        <button data-admin-tab="add" class="admin-tab-btn btn-green">AI Photo &amp; Add</button>
+        <button data-admin-tab="manage" class="admin-tab-btn btn-ghost">Manage Sections</button>
+        <button data-admin-tab="codes" class="admin-tab-btn btn-ghost">Sure Codes</button>
+        <button data-admin-tab="logos" class="admin-tab-btn btn-ghost">Bookmaker Logos</button>
+        <button data-admin-tab="settings" class="admin-tab-btn btn-ghost">Banners &amp; Links</button>
+      </div>
+
+      <!-- TAB 1: AI PHOTO & ADD -->
+      <div id="adminPane-add" class="admin-pane">
+        <div class="admin-box">
+          <label style="display:block;font-size:11px;color:#cbd5e1;margin-bottom:4px;">Target Section</label>
+          <select id="adminTargetSection" class="field-select">
+            <option value="5-odds">Today's 5 Odds (5-odds)</option>
+            <option value="sure-single">Today's Sure Single Game (sure-single)</option>
+            <option value="10-odds">Today's 10 Odds (10-odds)</option>
+            <option value="rollover">Today's Rollover Tip (rollover)</option>
+          </select>
+        </div>
+
+        <div id="slipDropArea" tabindex="0" class="admin-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <div style="font-size:13px;font-weight:800;color:#4ade80;">AI Betting Slip Photo Analyzer</div>
+              <div style="font-size:11px;color:#94a3b8;">Upload, drop, or paste (Ctrl+V) a slip screenshot.</div>
+            </div>
+            <select id="aiEngineMode" class="field-select" style="width:auto;">
+              <option value="ocr">Built-in Browser OCR (Free)</option>
+              <option value="gemini">Google Gemini Vision API</option>
+            </select>
+          </div>
+
+          <div id="geminiKeyWrap" class="hidden" style="margin-bottom:10px;">
+            <input id="geminiApiKeyInput" type="password" placeholder="Paste Gemini API key..." class="field-input" />
+          </div>
+
+          <label id="slipDropLabel" style="display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed rgba(74,222,128,0.35);border-radius:10px;padding:18px;cursor:pointer;text-align:center;margin-bottom:10px;">
+            <i class="fa-solid fa-cloud-arrow-up" style="font-size:22px;color:#4ade80;margin-bottom:6px;"></i>
+            <span style="font-size:12px;font-weight:700;">Select or Drop Slip Photo</span>
+            <input id="slipFileInput" type="file" accept="image/*" class="hidden" />
+          </label>
+
+          <img id="slipPreviewImg" alt="Slip preview" class="hidden" style="display:block;max-height:200px;margin:0 auto 10px auto;border-radius:8px;" />
+
+          <button id="analyzeSlipBtn" type="button" class="btn-green" style="width:100%;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Photo &amp; Extract Matches
+          </button>
+
+          <p id="analysisStatusMsg" class="hidden" style="margin-top:8px;font-size:11px;color:#4ade80;"></p>
+
+          <div id="extractedResultsWrap" class="hidden" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <input id="detectedTotalOdds" type="text" placeholder="Detected Total Odds" class="field-input" />
+              <input id="detectedBookingCode" type="text" placeholder="Detected Booking Code" class="field-input" />
+            </div>
+            <div id="extractedRowsList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;"></div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <label style="font-size:11px;color:#cbd5e1;display:flex;align-items:center;gap:6px;">
+                <input id="replaceExistingChk" type="checkbox" /> Replace existing matches in section
+              </label>
+              <button id="addEmptyDraftBtn" type="button" class="btn-ghost">+ Add Row</button>
+            </div>
+            <button id="saveExtractedBtn" type="button" class="btn-green" style="width:100%;">Save Extracted Matches</button>
+          </div>
+        </div>
+
+        <form id="manualAddForm" class="admin-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:13px;font-weight:800;color:#4ade80;">Add Match Manually</span>
+            <label style="font-size:11px;color:#cbd5e1;display:flex;align-items:center;gap:6px;">
+              <input id="manualDividerChk" type="checkbox" /> Divider Row
+            </label>
+          </div>
+
+          <div id="manualDividerWrap" class="hidden" style="margin-bottom:8px;">
+            <input id="manualDividerText" type="text" placeholder="Divider Label (e.g. TICKET 2)" class="field-input" />
+          </div>
+
+          <div id="manualMatchFields" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input id="manualLeague" type="text" placeholder="League" class="field-input" />
+              <input id="manualMatch" type="text" placeholder="Match Teams" class="field-input" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+              <input id="manualPick" type="text" placeholder="Pick" class="field-input" />
+              <input id="manualOdds" type="text" placeholder="Odds" class="field-input" />
+              <select id="manualStatus" class="field-select">
+                <option value="pending">Pending</option>
+                <option value="won">Won</option>
+                <option value="lost">Lost</option>
+              </select>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span style="font-size:11px;color:#cbd5e1;">Multi-Company Booking Codes</span>
+                <button id="addMultiCodeRowBtn" type="button" class="btn-ghost" style="padding:3px 8px;">+ Add Code</button>
+              </div>
+              <div id="manualMultiCodesList" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-green" style="width:100%;">Add to Selected Section</button>
+        </form>
+
+        <div class="admin-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:800;color:#4ade80;">Member Suggestions Queue</span>
+            <span id="userSuggestionsCount" style="font-size:11px;color:#94a3b8;">0 pending</span>
+          </div>
+          <div id="userSuggestionsQueueList" style="display:flex;flex-direction:column;gap:6px;font-size:11px;color:#94a3b8;">No pending member suggestions.</div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MANAGE SECTIONS -->
+      <div id="adminPane-manage" class="admin-pane hidden">
+        <div class="admin-box">
+          <label style="display:block;font-size:11px;color:#cbd5e1;margin-bottom:4px;">Select Section</label>
+          <select id="manageSectionSelect" class="field-select" style="margin-bottom:10px;">
+            <option value="5-odds">Today's 5 Odds (5-odds)</option>
+            <option value="sure-single">Today's Sure Single Game (sure-single)</option>
+            <option value="10-odds">Today's 10 Odds (10-odds)</option>
+            <option value="rollover">Today's Rollover Tip (rollover)</option>
+          </select>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <input id="metaTitleInput" type="text" placeholder="Display Title" class="field-input" />
+            <input id="metaDateInput" type="text" placeholder="Date Badge" class="field-input" />
+            <input id="metaTotalOddsInput" type="text" placeholder="Total Odds" class="field-input" />
+            <input id="metaBookingCodeInput" type="text" placeholder="Booking Code" class="field-input" />
+          </div>
+          <input id="metaBgUrlInput" type="text" placeholder="Background Image URL (bg_class)" class="field-input" style="margin-bottom:10px;" />
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="saveSectionMetaBtn" type="button" class="btn-green">Save Section Details</button>
+            <button id="clearSectionTipsBtn" type="button" class="btn-danger">Clear Matches</button>
+          </div>
+        </div>
+        <div id="manageTipsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+
+      <!-- TAB 3: SURE CODES -->
+      <div id="adminPane-codes" class="admin-pane hidden">
+        <div class="admin-box">
+          <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:8px;">Sure Codes Header</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+            <input id="scMetaTitleInput" type="text" placeholder="Title" class="field-input" />
+            <input id="scMetaDateInput" type="text" placeholder="Date Badge" class="field-input" />
+            <input id="scMetaBgInput" type="text" placeholder="Background URL" class="field-input" />
+          </div>
+          <button id="saveSureCodesMetaBtn" type="button" class="btn-green">Save Header</button>
+        </div>
+
+        <form id="addSureCodeForm" class="admin-box">
+          <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:8px;">Add Sure Code</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <input id="scBookmakerInput" type="text" required placeholder="Bookmaker" class="field-input" />
+            <input id="scCodeInput" type="text" required placeholder="Booking Code" class="field-input" />
+            <input id="scSlipTypeInput" type="text" placeholder="Slip Type" class="field-input" />
+            <input id="scOddsInput" type="text" placeholder="Odds" class="field-input" />
+          </div>
+          <input id="scLogoUrlInput" type="text" placeholder="Logo URL (Optional)" class="field-input" style="margin-bottom:8px;" />
+          <button type="submit" class="btn-green">Add Sure Code</button>
+        </form>
+
+        <div id="adminSureCodesList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+
+      <!-- TAB 4: BOOKMAKER LOGOS -->
+      <div id="adminPane-logos" class="admin-pane hidden">
+        <form id="bookmakerLogoForm" class="admin-box">
+          <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:8px;">Manage Bookmaker Logos</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <input id="bmNameInput" type="text" required placeholder="Bookmaker Name" class="field-input" />
+            <input id="bmLogoUrlInput" type="url" required placeholder="Logo URL (https://...)" class="field-input" />
+          </div>
+          <input id="bmLinkUrlInput" type="url" placeholder="Register / Open Link (Optional)" class="field-input" style="margin-bottom:8px;" />
+          <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#cbd5e1;margin-bottom:8px;">
+            <input id="bmIsPrimaryChk" type="checkbox" /> Set as Primary Booking Code Bookmaker
+          </label>
+          <button type="submit" class="btn-green">Save Bookmaker Logo</button>
+        </form>
+        <div id="adminBookmakerLogosList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+
+      <!-- TAB 5: BANNERS & LINKS -->
+      <div id="adminPane-settings" class="admin-pane hidden">
+        <div class="admin-box">
+          <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:8px;">Sponsored Banner</div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#cbd5e1;margin-bottom:8px;">
+            <input id="bannerEnabledChk" type="checkbox" /> Enable Banner
+          </label>
+          <input id="bannerImgInput" type="text" placeholder="Banner Image URL" class="field-input" style="margin-bottom:8px;" />
+          <input id="bannerTargetInput" type="text" placeholder="Target URL" class="field-input" style="margin-bottom:8px;" />
+          <button id="saveBannerBtn" type="button" class="btn-green">Save Banner</button>
+        </div>
+
+        <div class="admin-box">
+          <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:8px;">Share &amp; Registration Links</div>
+          <input id="shareChannelInput" type="text" placeholder="Channel URL" class="field-input" style="margin-bottom:8px;" />
+          <input id="shareReg1Input" type="text" placeholder="Primary Register Link" class="field-input" style="margin-bottom:8px;" />
+          <input id="shareReg2Input" type="text" placeholder="Secondary Register Link" class="field-input" style="margin-bottom:8px;" />
+          <button id="saveShareLinksBtn" type="button" class="btn-green">Save Share Links</button>
+        </div>
+
+        <div class="admin-box">
+          <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:8px;">Community Links</div>
+          <input id="commBrandInput" type="text" placeholder="Brand Title" class="field-input" style="margin-bottom:8px;" />
+          <input id="commWaChannelInput" type="text" placeholder="WhatsApp Channel URL" class="field-input" style="margin-bottom:8px;" />
+          <input id="commWaGroup1Input" type="text" placeholder="VIP Group 1 URL" class="field-input" style="margin-bottom:8px;" />
+          <input id="commWaGroup2Input" type="text" placeholder="VIP Group 2 URL" class="field-input" style="margin-bottom:8px;" />
+          <input id="commTelegramInput" type="text" placeholder="Telegram URL" class="field-input" style="margin-bottom:8px;" />
+          <button id="saveCommunityBtn" type="button" class="btn-green">Save Community Links</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://umeojwaahrhpuadwepyw.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_0xTZSelruCt_7e7CmvR3iw_-AOl5zaw';
+    const ADMIN_EMAIL = 'boazchapile2004@gmail.com';
+    const FALLBACK_BG = 'https://user25140.na.imgto.link/public/20260825/1001098082.avif';
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const NAV_TABS = [
+      { id: '5-odds', label: "Today's 5 Odds" },
+      { id: 'sure-codes', label: 'Best Sure Codes' },
+      { id: 'sure-single', label: "Today's Sure Single Game" },
+      { id: '10-odds', label: "Today's 10 Odds" },
+      { id: 'rollover', label: "Today's Rollover Tip" }
+    ];
+
+    let state = {
+      activeTab: '5-odds',
+      currentUserEmail: null,
+      authMode: 'register',
+      tabMeta: null,
+      tips: [],
+      sureCodes: [],
+      bookmakerLogos: [],
+      bannerConfig: { enabled: false, imgUrl: '', targetUrl: '' },
+      shareLinks: {
+        channel: 'https://whatsapp.com/channel/0029VbDPygIDOQIXJpaulM01',
+        register1: 'https://coldb10.com/nppkJVfx',
+        register2: 'https://coldb10.com/wHhwJyQK'
+      },
+      community: {
+        brand: 'BOCHA COMMUNITY',
+        waChannel: 'https://whatsapp.com/channel/0029VbDPygIDOQIXJpaulM01',
+        waGroup1: '#',
+        waGroup2: '#',
+        telegram: '#'
+      },
+      userSuggestions: [],
+      extractedDrafts: [],
+      slipBase64: '',
+      slipMime: 'image/jpeg',
+      slipDataUrl: '',
+      readingFile: false
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isSafeHttpUrl(url) {
+      if (!url) return false;
+      try {
+        const u = new URL(url, window.location.origin);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }
+
+    function applyBackgroundImage(url) {
+      const safeUrl = isSafeHttpUrl(url) ? url : FALLBACK_BG;
+      document.documentElement.style.setProperty('--bg-image-url', `url('${safeUrl}')`);
+    }
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.className = `toast-box ${isError ? 'error' : ''}`;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+    }
+
+    function resolveBookmaker(name) {
+      if (!name) return null;
+      const lower = name.trim().toLowerCase();
+      const exact = state.bookmakerLogos.find(b => b.name.trim().toLowerCase() === lower);
+      if (exact) return exact;
+      const norm = lower.replace(/[^a-z0-9]/g, '');
+      return state.bookmakerLogos.find(b => b.name.trim().toLowerCase().replace(/[^a-z0-9]/g, '') === norm) || null;
+    }
+
+    function renderBookmakerLogoHtml(name, explicitUrl, size = 24) {
+      const dir = resolveBookmaker(name);
+      const url = (dir && isSafeHttpUrl(dir.logoUrl)) ? dir.logoUrl : (isSafeHttpUrl(explicitUrl) ? explicitUrl : '');
+      if (url) {
+        return `<img src="${escapeHtml(url)}" alt="${escapeHtml(name)}" referrerpolicy="no-referrer" style="width:${size}px;height:${size}px;border-radius:4px;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'" />`;
+      }
+      const initials = (name || 'BK').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      return `<span style="width:${size}px;height:${size}px;border-radius:4px;background:rgba(74,222,128,0.18);border:1px solid rgba(74,222,128,0.4);color:#4ade80;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${escapeHtml(initials || 'BK')}</span>`;
+    }
+
+    function updateAuthUi() {
+      const isLoggedIn = Boolean(state.currentUserEmail);
+      const isAdmin = (state.currentUserEmail || '').toLowerCase() === ADMIN_EMAIL;
+
+      document.getElementById('headerAuthBtn').classList.toggle('hidden', isLoggedIn);
+      document.getElementById('sidebarAuthBtn').classList.toggle('hidden', isLoggedIn);
+
+      document.getElementById('headerSuggestBtn').classList.toggle('hidden', !isLoggedIn);
+      document.getElementById('mobileSuggestBtn').classList.toggle('hidden', !isLoggedIn);
+      document.getElementById('sidebarSuggestBtn').classList.toggle('hidden', !isLoggedIn);
+
+      document.getElementById('headerSignOutBtn').classList.toggle('hidden', !isLoggedIn);
+      document.getElementById('sidebarSignOutBtn').classList.toggle('hidden', !isLoggedIn);
+
+      const emailEl = document.getElementById('sidebarUserEmail');
+      if (isLoggedIn) {
+        emailEl.innerHTML = `Signed in: <strong style="color:#fff;">${escapeHtml(state.currentUserEmail)}</strong>`;
+        emailEl.classList.remove('hidden');
+      } else {
+        emailEl.classList.add('hidden');
+      }
+
+      document.getElementById('headerAdminBtn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('sidebarAdminBtn').classList.toggle('hidden', !isAdmin);
+      if (!isAdmin) document.getElementById('adminOverlay').classList.add('hidden');
+    }
+
+    function renderNavTabs() {
+      const bar = document.getElementById('navTabsBar');
+      const side = document.getElementById('sidebarTabsList');
+      bar.innerHTML = NAV_TABS.map(t => `
+        <button type="button" data-tab-id="${escapeHtml(t.id)}" class="tab-chip ${state.activeTab === t.id ? 'active' : ''}">${escapeHtml(t.label)}</button>
+      `).join('');
+
+      side.innerHTML = NAV_TABS.map(t => `
+        <button type="button" data-tab-id="${escapeHtml(t.id)}" data-close-sidebar="1" class="sidebar-item ${state.activeTab === t.id ? 'active' : ''}">
+          <i class="fa-solid fa-ticket"></i><span>${escapeHtml(t.label)}</span>
+        </button>
+      `).join('');
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyText(text, btnEl) {
+      if (!text) return;
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); copied = true; } catch { copied = false; }
+      }
+      if (!copied) copied = fallbackCopyText(text);
+
+      if (copied) {
+        showToast('Copied to clipboard!');
+        if (btnEl) {
+          const prev = btnEl.innerHTML;
+          btnEl.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+          setTimeout(() => { btnEl.innerHTML = prev; }, 1800);
+        }
+      } else {
+        showToast('Copy failed. Long-press code to copy.', true);
+      }
+    }
+
+    function shareBookingCode(code, bookmakerName) {
+      const txt = `BIG BOCHA JOKER TIPS\n${bookmakerName || 'Coldbet'} Booking Code: ${code}\nView all daily tickets here: ${state.shareLinks.channel}\nRegister now: ${state.shareLinks.register1}\n${state.shareLinks.register2}`;
+      if (navigator.share) {
+        navigator.share({ text: txt }).catch(() => {});
+      } else {
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    async function loadGlobalConfigs() {
+      const { data: rows } = await sb
+        .from('tab_metadata')
+        .select('*')
+        .in('tab_id', ['sponsored_banner_config', 'share_links_config', 'community_config', 'bookmaker_logos_config', 'user_suggestions_queue']);
+
+      const map = {};
+      (rows || []).forEach(r => { if (r.tab_id && r.bg_class) map[r.tab_id] = r.bg_class; });
+
+      try { if (map.bookmaker_logos_config) { const arr = JSON.parse(map.bookmaker_logos_config); if (Array.isArray(arr)) state.bookmakerLogos = arr; } } catch {}
+      try { if (map.sponsored_banner_config) { const b = JSON.parse(map.sponsored_banner_config); state.bannerConfig = { enabled: Boolean(b.enabled && b.imgUrl), imgUrl: b.imgUrl || '', targetUrl: b.targetUrl || '#' }; } } catch {}
+      try { if (map.share_links_config) { const s = JSON.parse(map.share_links_config); state.shareLinks = { channel: s.channel || state.shareLinks.channel, register1: s.register1 || state.shareLinks.register1, register2: s.register2 || state.shareLinks.register2 }; } } catch {}
+      try { if (map.community_config) { const c = JSON.parse(map.community_config); state.community = { ...state.community, ...c }; } } catch {}
+      try { if (map.user_suggestions_queue) { const q = JSON.parse(map.user_suggestions_queue); if (Array.isArray(q)) state.userSuggestions = q; } } catch {}
+
+      const banWrap = document.getElementById('sponsoredBannerWrap');
+      if (state.bannerConfig.enabled && isSafeHttpUrl(state.bannerConfig.imgUrl)) {
+        document.getElementById('sponsoredBannerImg').src = state.bannerConfig.imgUrl;
+        document.getElementById('sponsoredBannerLink').href = isSafeHttpUrl(state.bannerConfig.targetUrl) ? state.bannerConfig.targetUrl : '#';
+        banWrap.classList.remove('hidden');
+      } else {
+        banWrap.classList.add('hidden');
+      }
+
+      document.getElementById('sidebarBrand').textContent = state.community.brand;
+      document.getElementById('linkWaChannel').href = isSafeHttpUrl(state.community.waChannel) ? state.community.waChannel : '#';
+      document.getElementById('linkWaGroup1').href = isSafeHttpUrl(state.community.waGroup1) ? state.community.waGroup1 : '#';
+      document.getElementById('linkWaGroup2').href = isSafeHttpUrl(state.community.waGroup2) ? state.community.waGroup2 : '#';
+      document.getElementById('linkTelegram').href = isSafeHttpUrl(state.community.telegram) ? state.community.telegram : '#';
+      document.getElementById('stickyClaimLink').href = isSafeHttpUrl(state.shareLinks.register1) ? state.shareLinks.register1 : '#';
+    }
+
+    async function loadTabData(tabId) {
+      document.getElementById('loadingBox').classList.remove('hidden');
+      document.getElementById('tableWrap').classList.add('hidden');
+      document.getElementById('refreshIcon').classList.add('fa-spin');
+
+      try {
+        const { data: meta } = await sb.from('tab_metadata').select('*').eq('tab_id', tabId).single();
+        state.tabMeta = meta || null;
+        applyBackgroundImage(meta?.bg_class);
+
+        if (tabId === 'sure-codes') {
+          const { data: codes } = await sb.from('sure_codes').select('*').order('id', { ascending: true });
+          state.sureCodes = codes || [];
+          state.tips = [];
+        } else {
+          const { data: tipRows } = await sb.from('tips').select('*').eq('tab_id', tabId).order('id', { ascending: true });
+          state.tips = tipRows || [];
+          state.sureCodes = [];
+        }
+        renderActiveCard();
+      } finally {
+        document.getElementById('loadingBox').classList.add('hidden');
+        document.getElementById('tableWrap').classList.remove('hidden');
+        document.getElementById('refreshIcon').classList.remove('fa-spin');
+      }
+    }
+
+    function renderActiveCard() {
+      const tabInfo = NAV_TABS.find(t => t.id === state.activeTab);
+      document.getElementById('cardTitle').textContent = (state.tabMeta?.display_title || tabInfo?.label || 'DAILY TIPS').toUpperCase();
+      document.getElementById('cardDateBadge').textContent = state.tabMeta?.current_date_badge || 'TODAY';
+
+      const oddsBadge = document.getElementById('cardTotalOddsBadge');
+      if (state.tabMeta?.total_odds) {
+        oddsBadge.textContent = `Today's Total Odds: ${state.tabMeta.total_odds}`;
+        oddsBadge.classList.remove('hidden');
+      } else {
+        oddsBadge.classList.add('hidden');
+      }
+
+      const copyAllBtn = document.getElementById('copyAllSureCodesBtn');
+      const allSureStr = state.sureCodes.filter(c => c.booking_code).map(c => `${c.bookmaker_name}: ${c.booking_code}`).join(' | ');
+      if (state.activeTab === 'sure-codes' && allSureStr) {
+        copyAllBtn.classList.remove('hidden');
+        copyAllBtn.onclick = () => copyText(allSureStr, copyAllBtn);
+      } else {
+        copyAllBtn.classList.add('hidden');
+      }
+
+      const head = document.getElementById('tableHead');
+      const body = document.getElementById('tableBody');
+
+      if (state.activeTab === 'sure-codes') {
+        head.innerHTML = `<tr><th>Bookmaker</th><th>Slip Type</th><th>Odds</th><th>Code &amp; Share</th></tr>`;
+        if (state.sureCodes.length === 0) {
+          body.innerHTML = `<tr><td colspan="4" style="padding:28px 8px;color:#cbd5e1;">No sure codes available right now.</td></tr>`;
+        } else {
+          body.innerHTML = state.sureCodes.map(c => {
+            const bm = resolveBookmaker(c.bookmaker_name);
+            return `<tr>
+              <td class="match-cell">
+                <span class="league-tag">Verified Slip</span>
+                <div class="bookmaker-branding">
+                  ${renderBookmakerLogoHtml(c.bookmaker_name, c.logo_url, 22)}
+                  <span class="match-teams">${escapeHtml(c.bookmaker_name)}</span>
+                </div>
+              </td>
+              <td>${escapeHtml(c.slip_type || 'Super Slip')}</td>
+              <td class="font-mono-tabular">${escapeHtml(c.odds || '-')}</td>
+              <td>
+                <div style="display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;">
+                  <button type="button" data-copy-code="${escapeHtml(c.booking_code)}" class="copy-btn font-mono-tabular">${escapeHtml(c.booking_code)}</button>
+                  <button type="button" data-share-code="${escapeHtml(c.booking_code)}" data-share-bm="${escapeHtml(c.bookmaker_name)}" class="share-btn"><i class="fa-solid fa-share-nodes"></i></button>
+                  ${bm && isSafeHttpUrl(bm.linkUrl) ? `<a href="${escapeHtml(bm.linkUrl)}" target="_blank" rel="noopener noreferrer" class="link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+                </div>
+              </td>
+            </tr>`;
+          }).join('');
+        }
+        document.getElementById('cardFooterNote').innerHTML = 'Copy code directly and load in your bookmaker app. <strong>100% Verified Slips</strong>';
+      } else {
+        head.innerHTML = `<tr><th>Match</th><th>Pick</th><th>Odds</th><th>Status</th></tr>`;
+        if (state.tips.length === 0) {
+          body.innerHTML = `<tr><td colspan="4" style="padding:28px 8px;color:#cbd5e1;">No active tips available today. Check back soon.</td></tr>`;
+        } else {
+          let rowsHtml = state.tips.map(tip => {
+            if (tip.is_divider) {
+              return `<tr class="section-divider-row"><td colspan="4">${escapeHtml(tip.divider_text)}</td></tr>`;
+            }
+            const statusClass = tip.status === 'won' ? 'status-won' : tip.status === 'lost' ? 'status-lost' : 'status-pending';
+            const statusText = tip.status === 'won' ? '✅ Won' : tip.status === 'lost' ? '❌ Lost' : '⏳ Pending';
+            return `<tr>
+              <td class="match-cell">
+                ${tip.league_tag ? `<span class="league-tag">${escapeHtml(tip.league_tag)}</span>` : ''}
+                <div class="match-teams">${escapeHtml(tip.match_teams)}</div>
+              </td>
+              <td>${escapeHtml(tip.pick)}</td>
+              <td class="font-mono-tabular">${escapeHtml(tip.odds)}</td>
+              <td class="${statusClass}">${statusText}</td>
+            </tr>`;
+          }).join('');
+
+          if (state.activeTab === '5-odds') {
+            rowsHtml += `<tr class="infeed-ad-row"><td colspan="4">
+              <div class="infeed-ad-content">
+                <div class="infeed-ad-text">Get 100% Deposit Bonus on ColdBet</div>
+                <a href="${escapeHtml(isSafeHttpUrl(state.shareLinks.register1) ? state.shareLinks.register1 : '#')}" target="_blank" rel="noopener noreferrer" class="infeed-ad-btn">CLAIM BONUS</a>
+              </div>
+            </td></tr>`;
+          }
+          body.innerHTML = rowsHtml;
+        }
+        document.getElementById('cardFooterNote').innerHTML = 'Good luck <strong>More Winning to Come</strong>';
+      }
+
+      const multiCodes = [];
+      state.tips.forEach(t => {
+        if (Array.isArray(t.booking_codes)) {
+          t.booking_codes.forEach(bc => { if (bc?.company && bc?.code) multiCodes.push(bc); });
+        }
+      });
+
+      const bookingBox = document.getElementById('bookingBox');
+      const mainCode = state.tabMeta?.booking_code;
+      if ((mainCode && state.activeTab !== 'sure-codes') || multiCodes.length > 0) {
+        const primaryBm = state.bookmakerLogos.find(b => b.isPrimary) || resolveBookmaker('ColdBet') || state.bookmakerLogos[0];
+        let html = '';
+        if (mainCode && state.activeTab !== 'sure-codes') {
+          html += `<div class="booking-main-row">
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${renderBookmakerLogoHtml(primaryBm?.name || 'ColdBet', primaryBm?.logoUrl, 28)}
+              <div>
+                <div style="font-size:10px;color:#94a3b8;font-weight:700;text-transform:uppercase;">${escapeHtml(primaryBm?.name ? primaryBm.name + ' Booking Code' : 'Booking Code')}</div>
+                <div class="booking-code-val">${escapeHtml(mainCode)}</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <button type="button" data-copy-code="${escapeHtml(mainCode)}" class="copy-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+              <button type="button" data-share-code="${escapeHtml(mainCode)}" data-share-bm="${escapeHtml(primaryBm?.name || 'Coldbet')}" class="share-btn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+              ${primaryBm && isSafeHttpUrl(primaryBm.linkUrl) ? `<a href="${escapeHtml(primaryBm.linkUrl)}" target="_blank" rel="noopener noreferrer" class="link-btn">Open</a>` : ''}
+            </div>
+          </div>`;
+        }
+        if (multiCodes.length > 0) {
+          html += `<div class="multi-codes-grid">${multiCodes.map(bc => {
+            const bm = resolveBookmaker(bc.company);
+            const link = bc.link_url || bm?.linkUrl;
+            return `<div class="multi-code-card">
+              <div style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#cbd5e1;">
+                ${renderBookmakerLogoHtml(bc.company, bc.logo_url, 18)}
+                <span>${escapeHtml(bc.company)}</span>
+                ${isSafeHttpUrl(link) ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color:#4ade80;margin-left:auto;"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                <code style="font-family:'JetBrains Mono',monospace;color:#4ade80;font-weight:800;font-size:11px;">${escapeHtml(bc.code)}</code>
+                <div style="display:flex;gap:3px;">
+                  <button type="button" data-copy-code="${escapeHtml(bc.code)}" class="copy-btn"><i class="fa-regular fa-copy"></i></button>
+                  <button type="button" data-share-code="${escapeHtml(bc.code)}" data-share-bm="${escapeHtml(bc.company)}" class="share-btn"><i class="fa-solid fa-share-nodes"></i></button>
+                </div>
+              </div>
+            </div>`;
+          }).join('')}</div>`;
+        }
+        bookingBox.innerHTML = html;
+        bookingBox.classList.remove('hidden');
+      } else {
+        bookingBox.classList.add('hidden');
+      }
+    }
+
+    function selectTab(tabId) {
+      state.activeTab = tabId;
+      renderNavTabs();
+      loadTabData(tabId);
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden', !open);
+      document.getElementById('sidebarDrawer').classList.toggle('active', open);
+    }
+
+    function openAuthModal(mode = 'register') {
+      state.authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('authModalTitle').textContent = isReg ? 'User Registration' : 'Member Sign In';
+      document.getElementById('authModalSub').textContent = isReg ? 'Sign up with your email and password to create your member account.' : 'Sign in with your registered email and password.';
+      document.getElementById('authNameWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('authConfirmWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('authConfirmPassword').required = isReg;
+      document.getElementById('authSubmitBtn').textContent = isReg ? 'Create Account' : 'Sign In';
+      document.getElementById('tabModeRegister').className = isReg ? 'btn-green' : 'btn-ghost';
+      document.getElementById('tabModeLogin').className = !isReg ? 'btn-green' : 'btn-ghost';
+      document.getElementById('authErrorMsg').classList.add('hidden');
+      document.getElementById('authInfoMsg').classList.add('hidden');
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function openSuggest() {
+      document.getElementById('sugErrorMsg').classList.add('hidden');
+      document.getElementById('sugSuccessMsg').classList.add('hidden');
+      document.getElementById('suggestModal').classList.remove('hidden');
+    }
+
+    function loadImageViaCanvas(file) {
+      return new Promise((resolve, reject) => {
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxDim = 1800;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (!w || !h) { URL.revokeObjectURL(objUrl); return reject(new Error('Empty image dimensions')); }
+            if (w > maxDim || h > maxDim) {
+              const s = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * s);
+              h = Math.round(h * s);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) { URL.revokeObjectURL(objUrl); return reject(new Error('No canvas context')); }
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            URL.revokeObjectURL(objUrl);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1] || '', mime: 'image/jpeg' });
+          } catch (e) { URL.revokeObjectURL(objUrl); reject(e); }
+        };
+        img.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('Image decode failed')); };
+        img.src = objUrl;
+      });
+    }
+
+    async function processSelectedSlipFile(file) {
+      state.readingFile = true;
+      const msgEl = document.getElementById('analysisStatusMsg');
+      msgEl.textContent = 'Preparing photo...';
+      msgEl.classList.remove('hidden');
+      try {
+        try {
+          const enc = await loadImageViaCanvas(file);
+          state.slipDataUrl = enc.dataUrl; state.slipBase64 = enc.base64; state.slipMime = enc.mime;
+        } catch {
+          try {
+            const buf = await file.arrayBuffer();
+            const bytes = new Uint8Array(buf);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+            const b64 = btoa(bin);
+            const mime = file.type || 'image/jpeg';
+            state.slipBase64 = b64; state.slipMime = mime; state.slipDataUrl = `data:${mime};base64,${b64}`;
+          } catch {
+            await new Promise((resolve, reject) => {
+              const r = new FileReader();
+              r.onload = () => {
+                const res = String(r.result || '');
+                state.slipDataUrl = res; state.slipBase64 = res.split(',')[1] || ''; state.slipMime = file.type || 'image/jpeg';
+                resolve();
+              };
+              r.onerror = () => reject(new Error(`File could not be read (${r.error?.name || 'Error'}). Save to Downloads/Gallery or paste image directly.`));
+              r.readAsDataURL(file);
+            });
+          }
+        }
+        const prev = document.getElementById('slipPreviewImg');
+        prev.src = state.slipDataUrl;
+        prev.classList.remove('hidden');
+        msgEl.classList.add('hidden');
+      } catch (err) {
+        msgEl.textContent = err.message || 'Could not read image file.';
+        showToast(msgEl.textContent, true);
+      } finally {
+        state.readingFile = false;
+      }
+    }
+
+    function parseOcrTextToMatches(raw) {
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const drafts = [];
+      let totalOdds = '';
+      let bookingCode = '';
+      const codeMatch = raw.match(/(?:code|booking|share)\s*[:#-]?\s*([A-Z0-9]{5,12})/i);
+      if (codeMatch) bookingCode = codeMatch[1].toUpperCase();
+      const totalMatch = raw.match(/total\s*odds?\s*[:#-]?\s*(\d+\.\d{1,2})/i);
+      if (totalMatch) totalOdds = totalMatch[1];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (/\b(vs\.?|v|-)\b/i.test(line) && line.length > 5 && !/total\s*odds/i.test(line)) {
+          const next = lines[i + 1] || '';
+          const oddsInBlock = (line + ' ' + next).match(/\b(\d+\.\d{2})\b/);
+          drafts.push({
+            league_tag: '',
+            match_teams: line.replace(/\s+\d+\.\d{2}.*$/, '').trim(),
+            pick: next.replace(/\d+\.\d{2}/g, '').trim() || 'Over 1.5',
+            odds: oddsInBlock ? oddsInBlock[1] : ''
+          });
+        }
+      }
+      if (drafts.length === 0) drafts.push({ league_tag: '', match_teams: '', pick: '', odds: '' });
+      return { total_odds: totalOdds, booking_code: bookingCode, matches: drafts };
+    }
+
+    function renderExtractedDrafts() {
+      document.getElementById('extractedResultsWrap').classList.remove('hidden');
+      document.getElementById('extractedRowsList').innerHTML = state.extractedDrafts.map((row, idx) => `
+        <div style="display:grid;grid-template-columns:1fr 1.4fr 1fr 0.8fr auto;gap:6px;background:rgba(15,23,42,0.9);padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);">
+          <input type="text" data-draft-idx="${idx}" data-draft-field="league_tag" value="${escapeHtml(row.league_tag)}" placeholder="League" class="field-input draft-input" />
+          <input type="text" data-draft-idx="${idx}" data-draft-field="match_teams" value="${escapeHtml(row.match_teams)}" placeholder="Home vs Away" class="field-input draft-input" />
+          <input type="text" data-draft-idx="${idx}" data-draft-field="pick" value="${escapeHtml(row.pick)}" placeholder="Pick" class="field-input draft-input" />
+          <input type="text" data-draft-idx="${idx}" data-draft-field="odds" value="${escapeHtml(row.odds)}" placeholder="Odds" class="field-input draft-input" />
+          <button type="button" data-remove-draft="${idx}" class="btn-danger"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    async function refreshAdminPanels() {
+      if ((state.currentUserEmail || '').toLowerCase() !== ADMIN_EMAIL) return;
+      await loadGlobalConfigs();
+      await loadManageSection(document.getElementById('manageSectionSelect').value);
+      await loadAdminSureCodes();
+      renderAdminBookmakerLogos();
+      renderUserSuggestionsQueue();
+
+      document.getElementById('bannerEnabledChk').checked = state.bannerConfig.enabled;
+      document.getElementById('bannerImgInput').value = state.bannerConfig.imgUrl;
+      document.getElementById('bannerTargetInput').value = state.bannerConfig.targetUrl;
+      document.getElementById('shareChannelInput').value = state.shareLinks.channel;
+      document.getElementById('shareReg1Input').value = state.shareLinks.register1;
+      document.getElementById('shareReg2Input').value = state.shareLinks.register2;
+      document.getElementById('commBrandInput').value = state.community.brand;
+      document.getElementById('commWaChannelInput').value = state.community.waChannel;
+      document.getElementById('commWaGroup1Input').value = state.community.waGroup1;
+      document.getElementById('commWaGroup2Input').value = state.community.waGroup2;
+      document.getElementById('commTelegramInput').value = state.community.telegram;
+    }
+
+    async function loadManageSection(tabId) {
+      const { data: meta } = await sb.from('tab_metadata').select('*').eq('tab_id', tabId).single();
+      document.getElementById('metaTitleInput').value = meta?.display_title || '';
+      document.getElementById('metaDateInput').value = meta?.current_date_badge || '';
+      document.getElementById('metaTotalOddsInput').value = meta?.total_odds || '';
+      document.getElementById('metaBookingCodeInput').value = meta?.booking_code || '';
+      document.getElementById('metaBgUrlInput').value = meta?.bg_class || '';
+
+      const { data: tips } = await sb.from('tips').select('*').eq('tab_id', tabId).order('id', { ascending: true });
+      document.getElementById('manageTipsList').innerHTML = (tips || []).map(t => `
+        <div class="admin-box" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:0;">
+          <div>
+            <div style="font-size:12px;font-weight:700;">${escapeHtml(t.is_divider ? '[DIVIDER] ' + t.divider_text : t.match_teams)}</div>
+            <div style="font-size:11px;color:#94a3b8;">${escapeHtml(t.league_tag || '')} · ${escapeHtml(t.pick)} · ${escapeHtml(t.odds)} (${escapeHtml(t.status)})</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" data-tip-status="${t.id}" data-status="won" class="copy-btn">Won</button>
+            <button type="button" data-tip-status="${t.id}" data-status="lost" class="btn-danger">Lost</button>
+            <button type="button" data-tip-status="${t.id}" data-status="pending" class="btn-ghost" style="padding:4px 8px;font-size:10px;">Pending</button>
+            <button type="button" data-delete-tip="${t.id}" class="btn-danger"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') || '<div style="font-size:11px;color:#94a3b8;">No tips in this section.</div>';
+    }
+
+    async function updateTipStatus(id, status) {
+      const { error } = await sb.from('tips').update({ status }).eq('id', id);
+      if (error) return showToast(error.message, true);
+      showToast('Status updated.');
+      await loadManageSection(document.getElementById('manageSectionSelect').value);
+      await loadTabData(state.activeTab);
+    }
+
+    async function deleteTip(id) {
+      const { error } = await sb.from('tips').delete().eq('id', id);
+      if (error) return showToast(error.message, true);
+      showToast('Match deleted.');
+      await loadManageSection(document.getElementById('manageSectionSelect').value);
+      await loadTabData(state.activeTab);
+    }
+
+    async function loadAdminSureCodes() {
+      const { data: meta } = await sb.from('tab_metadata').select('*').eq('tab_id', 'sure-codes').single();
+      document.getElementById('scMetaTitleInput').value = meta?.display_title || 'Best Sure Codes';
+      document.getElementById('scMetaDateInput').value = meta?.current_date_badge || '';
+      document.getElementById('scMetaBgInput').value = meta?.bg_class || '';
+
+      const { data: codes } = await sb.from('sure_codes').select('*').order('id', { ascending: true });
+      document.getElementById('adminSureCodesList').innerHTML = (codes || []).map(c => `
+        <div class="admin-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:0;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            ${renderBookmakerLogoHtml(c.bookmaker_name, c.logo_url, 24)}
+            <div>
+              <div style="font-size:12px;font-weight:700;">${escapeHtml(c.bookmaker_name)} · <span style="color:#4ade80;">${escapeHtml(c.booking_code)}</span></div>
+              <div style="font-size:11px;color:#94a3b8;">${escapeHtml(c.slip_type || '')} · Odds: ${escapeHtml(c.odds || '-')}</div>
+            </div>
+          </div>
+          <button type="button" data-delete-sure-code="${c.id}" class="btn-danger"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    async function deleteSureCode(id) {
+      const { error } = await sb.from('sure_codes').delete().eq('id', id);
+      if (error) return showToast(error.message, true);
+      showToast('Sure code deleted.');
+      await loadAdminSureCodes();
+      await loadTabData(state.activeTab);
+    }
+
+    function renderAdminBookmakerLogos() {
+      document.getElementById('adminBookmakerLogosList').innerHTML = state.bookmakerLogos.map(bm => `
+        <div class="admin-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:0;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            ${renderBookmakerLogoHtml(bm.name, bm.logoUrl, 26)}
+            <div>
+              <div style="font-size:12px;font-weight:700;">${escapeHtml(bm.name)} ${bm.isPrimary ? '<span style="color:#4ade80;font-size:10px;">(Primary)</span>' : ''}</div>
+              <div style="font-size:10.5px;color:#94a3b8;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(bm.logoUrl)}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" data-primary-bm="${escapeHtml(bm.id)}" class="btn-ghost" style="padding:4px 8px;font-size:10px;">Set Primary</button>
+            <button type="button" data-delete-bm="${escapeHtml(bm.id)}" class="btn-danger"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') || '<div style="font-size:11px;color:#94a3b8;">No custom bookmaker logos saved yet.</div>';
+    }
+
+    async function setPrimaryBookmaker(id) {
+      const updated = state.bookmakerLogos.map(b => ({ ...b, isPrimary: b.id === id }));
+      const { error } = await sb.from('tab_metadata').upsert({ tab_id: 'bookmaker_logos_config', display_title: 'Bookmaker Logos Config', bg_class: JSON.stringify(updated) }, { onConflict: 'tab_id' });
+      if (error) return showToast(error.message, true);
+      state.bookmakerLogos = updated;
+      renderAdminBookmakerLogos();
+      renderActiveCard();
+      showToast('Primary bookmaker updated.');
+    }
+
+    async function deleteBookmakerLogo(id) {
+      const updated = state.bookmakerLogos.filter(b => b.id !== id);
+      const { error } = await sb.from('tab_metadata').upsert({ tab_id: 'bookmaker_logos_config', display_title: 'Bookmaker Logos Config', bg_class: JSON.stringify(updated) }, { onConflict: 'tab_id' });
+      if (error) return showToast(error.message, true);
+      state.bookmakerLogos = updated;
+      renderAdminBookmakerLogos();
+      renderActiveCard();
+      showToast('Logo removed.');
+    }
+
+    function renderUserSuggestionsQueue() {
+      document.getElementById('userSuggestionsCount').textContent = `${state.userSuggestions.length} pending`;
+      const el = document.getElementById('userSuggestionsQueueList');
+      if (state.userSuggestions.length === 0) {
+        el.innerHTML = 'No pending member suggestions.';
+        return;
+      }
+      el.innerHTML = state.userSuggestions.map(s => `
+        <div class="admin-box" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:0;">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#fff;">${escapeHtml(s.match_teams)} <span style="color:#4ade80;">(${escapeHtml(s.target_tab)})</span></div>
+            <div style="font-size:11px;color:#94a3b8;">${escapeHtml(s.league_tag)} · ${escapeHtml(s.pick)} @ ${escapeHtml(s.odds)} · by ${escapeHtml(s.submitted_by)}</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" data-approve-sug="${escapeHtml(s.id)}" class="copy-btn">Approve</button>
+            <button type="button" data-dismiss-sug="${escapeHtml(s.id)}" class="btn-danger">Dismiss</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function approveSuggestion(id) {
+      const item = state.userSuggestions.find(s => s.id === id);
+      if (!item) return;
+      const { error } = await sb.from('tips').insert([{ tab_id: item.target_tab, league_tag: item.league_tag, match_teams: item.match_teams, pick: item.pick, odds: item.odds, status: 'pending', is_divider: false }]);
+      if (error) return showToast(error.message, true);
+      await dismissSuggestion(id);
+      showToast('Published suggested match.');
+      await loadTabData(state.activeTab);
+    }
+
+    async function dismissSuggestion(id) {
+      const updated = state.userSuggestions.filter(s => s.id !== id);
+      await sb.from('tab_metadata').upsert({ tab_id: 'user_suggestions_queue', display_title: 'User Suggestions Queue', bg_class: JSON.stringify(updated) }, { onConflict: 'tab_id' });
+      state.userSuggestions = updated;
+      renderUserSuggestionsQueue();
+    }
+
+    /* Delegated Event Listeners */
+    document.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('[data-tab-id]');
+      if (tabBtn) {
+        selectTab(tabBtn.getAttribute('data-tab-id'));
+        if (tabBtn.hasAttribute('data-close-sidebar')) toggleSidebar(false);
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-copy-code]');
+      if (copyBtn) {
+        copyText(copyBtn.getAttribute('data-copy-code'), copyBtn);
+        return;
+      }
+
+      const shareBtn = e.target.closest('[data-share-code]');
+      if (shareBtn) {
+        shareBookingCode(shareBtn.getAttribute('data-share-code'), shareBtn.getAttribute('data-share-bm'));
+        return;
+      }
+
+      const removeDraftBtn = e.target.closest('[data-remove-draft]');
+      if (removeDraftBtn) {
+        state.extractedDrafts.splice(Number(removeDraftBtn.getAttribute('data-remove-draft')), 1);
+        renderExtractedDrafts();
+        return;
+      }
+
+      const tipStatusBtn = e.target.closest('[data-tip-status]');
+      if (tipStatusBtn) {
+        updateTipStatus(Number(tipStatusBtn.getAttribute('data-tip-status')), tipStatusBtn.getAttribute('data-status'));
+        return;
+      }
+
+      const delTipBtn = e.target.closest('[data-delete-tip]');
+      if (delTipBtn) {
+        deleteTip(Number(delTipBtn.getAttribute('data-delete-tip')));
+        return;
+      }
+
+      const delSureBtn = e.target.closest('[data-delete-sure-code]');
+      if (delSureBtn) {
+        deleteSureCode(Number(delSureBtn.getAttribute('data-delete-sure-code')));
+        return;
+      }
+
+      const primaryBmBtn = e.target.closest('[data-primary-bm]');
+      if (primaryBmBtn) {
+        setPrimaryBookmaker(primaryBmBtn.getAttribute('data-primary-bm'));
+        return;
+      }
+
+      const delBmBtn = e.target.closest('[data-delete-bm]');
+      if (delBmBtn) {
+        deleteBookmakerLogo(delBmBtn.getAttribute('data-delete-bm'));
+        return;
+      }
+
+      const approveSugBtn = e.target.closest('[data-approve-sug]');
+      if (approveSugBtn) {
+        approveSuggestion(approveSugBtn.getAttribute('data-approve-sug'));
+        return;
+      }
+
+      const dismissSugBtn = e.target.closest('[data-dismiss-sug]');
+      if (dismissSugBtn) {
+        dismissSuggestion(dismissSugBtn.getAttribute('data-dismiss-sug'));
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const draftInput = e.target.closest('.draft-input');
+      if (draftInput) {
+        const idx = Number(draftInput.getAttribute('data-draft-idx'));
+        const field = draftInput.getAttribute('data-draft-field');
+        if (state.extractedDrafts[idx] && field) {
+          state.extractedDrafts[idx][field] = draftInput.value;
+        }
+      }
+    });
+
+    /* Static Controls */
+    document.getElementById('openMenuBtn').onclick = () => toggleSidebar(true);
+    document.getElementById('closeMenuBtn').onclick = () => toggleSidebar(false);
+    document.getElementById('sidebarBackdrop').onclick = () => toggleSidebar(false);
+    document.getElementById('brandHomeBtn').onclick = () => selectTab('5-odds');
+    document.getElementById('refreshTabBtn').onclick = () => loadTabData(state.activeTab);
+    document.getElementById('dismissPromoBtn').onclick = () => document.getElementById('stickyPromoBar').classList.add('hidden');
+
+    document.getElementById('headerAuthBtn').onclick = () => openAuthModal('register');
+    document.getElementById('sidebarAuthBtn').onclick = () => { toggleSidebar(false); openAuthModal('register'); };
+    document.getElementById('closeAuthModalBtn').onclick = closeAuthModal;
+    document.getElementById('tabModeRegister').onclick = () => openAuthModal('register');
+    document.getElementById('tabModeLogin').onclick = () => openAuthModal('login');
+    document.getElementById('toggleAuthPwdBtn').onclick = () => {
+      const p = document.getElementById('authPassword');
+      const c = document.getElementById('authConfirmPassword');
+      const t = p.type === 'password' ? 'text' : 'password';
+      p.type = t; c.type = t;
+    };
+
+    document.getElementById('authForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('authErrorMsg');
+      const infoEl = document.getElementById('authInfoMsg');
+      errEl.classList.add('hidden'); infoEl.classList.add('hidden');
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value;
+      const confirm = document.getElementById('authConfirmPassword').value;
+      const fullName = document.getElementById('authFullName').value.trim();
+
+      if (state.authMode === 'register') {
+        if (password !== confirm) { errEl.textContent = 'Passwords do not match.'; errEl.classList.remove('hidden'); return; }
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: fullName || email.split('@')[0] } } });
+        if (error) { errEl.textContent = error.message; errEl.classList.remove('hidden'); return; }
+        if (data.session) {
+          state.currentUserEmail = data.user?.email || email;
+          updateAuthUi(); closeAuthModal();
+          if (state.currentUserEmail.toLowerCase() === ADMIN_EMAIL) { document.getElementById('adminOverlay').classList.remove('hidden'); refreshAdminPanels(); }
+          return;
+        }
+        infoEl.textContent = 'Registration complete! Check your email to confirm, then sign in.';
+        infoEl.classList.remove('hidden'); openAuthModal('login');
+      } else {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error || !data.user) { errEl.textContent = error?.message || 'Invalid email or password.'; errEl.classList.remove('hidden'); return; }
+        state.currentUserEmail = data.user.email;
+        updateAuthUi(); closeAuthModal();
+        if (state.currentUserEmail.toLowerCase() === ADMIN_EMAIL) { document.getElementById('adminOverlay').classList.remove('hidden'); refreshAdminPanels(); }
+      }
+    };
+
+    const doSignOut = async () => { await sb.auth.signOut(); state.currentUserEmail = null; updateAuthUi(); showToast('Signed out.'); };
+    document.getElementById('headerSignOutBtn').onclick = doSignOut;
+    document.getElementById('sidebarSignOutBtn').onclick = () => { toggleSidebar(false); doSignOut(); };
+
+    document.getElementById('headerSuggestBtn').onclick = openSuggest;
+    document.getElementById('mobileSuggestBtn').onclick = openSuggest;
+    document.getElementById('sidebarSuggestBtn').onclick = () => { toggleSidebar(false); openSuggest(); };
+    document.getElementById('closeSuggestModalBtn').onclick = () => document.getElementById('suggestModal').classList.add('hidden');
+
+    document.getElementById('suggestForm').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!state.currentUserEmail) return openAuthModal('register');
+      const newEntry = {
+        id: String(Date.now()),
+        target_tab: document.getElementById('sugTargetTab').value,
+        league_tag: document.getElementById('sugLeague').value.trim() || 'Football',
+        match_teams: document.getElementById('sugMatch').value.trim(),
+        pick: document.getElementById('sugPick').value.trim(),
+        odds: document.getElementById('sugOdds').value.trim() || '1.50',
+        note: document.getElementById('sugNote').value.trim(),
+        submitted_by: state.currentUserEmail,
+        created_at: new Date().toISOString()
+      };
+      const updated = [newEntry, ...state.userSuggestions].slice(0, 50);
+      const { error } = await sb.from('tab_metadata').upsert({ tab_id: 'user_suggestions_queue', display_title: 'User Suggestions Queue', bg_class: JSON.stringify(updated) }, { onConflict: 'tab_id' });
+      if (error) return showToast(error.message, true);
+      state.userSuggestions = updated;
+      document.getElementById('suggestForm').reset();
+      document.getElementById('sugSuccessMsg').textContent = 'Suggestion sent to admin queue!';
+      document.getElementById('sugSuccessMsg').classList.remove('hidden');
+    };
+
+    const openAdmin = () => {
+      if ((state.currentUserEmail || '').toLowerCase() !== ADMIN_EMAIL) return;
+      document.getElementById('adminOverlay').classList.remove('hidden');
+      refreshAdminPanels();
+    };
+    document.getElementById('headerAdminBtn').onclick = openAdmin;
+    document.getElementById('sidebarAdminBtn').onclick = () => { toggleSidebar(false); openAdmin(); };
+    document.getElementById('adminCloseBtn').onclick = () => document.getElementById('adminOverlay').classList.add('hidden');
+    document.getElementById('adminSyncBtn').onclick = async () => { await refreshAdminPanels(); await loadTabData(state.activeTab); showToast('Synced.'); };
+
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        const tab = btn.getAttribute('data-admin-tab');
+        document.querySelectorAll('.admin-tab-btn').forEach(b => b.className = 'admin-tab-btn btn-ghost');
+        btn.className = 'admin-tab-btn btn-green';
+        document.querySelectorAll('.admin-pane').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`adminPane-${tab}`).classList.remove('hidden');
+      };
+    });
+
+    document.getElementById('aiEngineMode').onchange = (e) => document.getElementById('geminiKeyWrap').classList.toggle('hidden', e.target.value !== 'gemini');
+    const savedGemKey = localStorage.getItem('bocha_gemini_key');
+    if (savedGemKey) document.getElementById('geminiApiKeyInput').value = savedGemKey;
+
+    document.getElementById('slipFileInput').onchange = (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) processSelectedSlipFile(f); };
+    document.getElementById('slipDropLabel').ondragover = (e) => e.preventDefault();
+    document.getElementById('slipDropLabel').ondrop = (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) processSelectedSlipFile(f); };
+    document.getElementById('slipDropArea').onpaste = (e) => {
+      const items = e.clipboardData?.items || [];
+      for (const item of items) { if (item.type.startsWith('image/')) { const f = item.getAsFile(); if (f) { e.preventDefault(); processSelectedSlipFile(f); break; } } }
+    };
+
+    document.getElementById('analyzeSlipBtn').onclick = async () => {
+      if (state.readingFile || !state.slipBase64) return showToast('Select or paste a slip photo first.', true);
+      const msgEl = document.getElementById('analysisStatusMsg');
+      msgEl.classList.remove('hidden');
+      const mode = document.getElementById('aiEngineMode').value;
+      if (mode === 'gemini') {
+        const key = document.getElementById('geminiApiKeyInput').value.trim();
+        if (!key) return showToast('Enter your Gemini API key or switch to Browser OCR.', true);
+        localStorage.setItem('bocha_gemini_key', key);
+        msgEl.textContent = 'Analyzing with Gemini Vision...';
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: state.slipMime, data: state.slipBase64 } }, { text: 'Extract all football matches from this betting slip as JSON: {"total_odds":"","booking_code":"","matches":[{"league_tag":"","match_teams":"Home vs Away","pick":"","odds":""}]}' }] }], generationConfig: { responseMimeType: 'application/json' } })
+          });
+          const json = await resp.json();
+          const parsed = JSON.parse(json?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
+          state.extractedDrafts = Array.isArray(parsed.matches) && parsed.matches.length ? parsed.matches : [{ league_tag: '', match_teams: '', pick: '', odds: '' }];
+          document.getElementById('detectedTotalOdds').value = parsed.total_odds || '';
+          document.getElementById('detectedBookingCode').value = parsed.booking_code || '';
+          msgEl.textContent = `Extracted ${state.extractedDrafts.length} match(es).`;
+          renderExtractedDrafts();
+        } catch (err) { msgEl.textContent = 'Gemini Vision error: ' + err.message; showToast(msgEl.textContent, true); }
+      } else {
+        msgEl.textContent = 'Running Browser OCR...';
+        try {
+          const result = await window.Tesseract.recognize(state.slipDataUrl, 'eng');
+          const parsed = parseOcrTextToMatches(result.data.text || '');
+          state.extractedDrafts = parsed.matches;
+          document.getElementById('detectedTotalOdds').value = parsed.total_odds;
+          document.getElementById('detectedBookingCode').value = parsed.booking_code;
+          msgEl.textContent = `OCR found ${parsed.matches.length} row(s).`;
+          renderExtractedDrafts();
+        } catch (err) { msgEl.textContent = 'OCR failed: ' + err.message; showToast(msgEl.textContent, true); }
+      }
+    };
+
+    document.getElementById('addEmptyDraftBtn').onclick = () => { state.extractedDrafts.push({ league_tag: '', match_teams: '', pick: '', odds: '' }); renderExtractedDrafts(); };
+
+    document.getElementById('saveExtractedBtn').onclick = async () => {
+      const target = document.getElementById('adminTargetSection').value;
+      const valid = state.extractedDrafts.filter(r => r.match_teams.trim());
+      if (!valid.length) return showToast('Add at least one match with teams.', true);
+      if (document.getElementById('replaceExistingChk').checked) await sb.from('tips').delete().eq('tab_id', target);
+      const { error } = await sb.from('tips').insert(valid.map(m => ({ tab_id: target, league_tag: m.league_tag.trim(), match_teams: m.match_teams.trim(), pick: m.pick.trim(), odds: m.odds.trim(), status: 'pending', is_divider: false })));
+      if (error) return showToast(error.message, true);
+      const tot = document.getElementById('detectedTotalOdds').value.trim();
+      const bcode = document.getElementById('detectedBookingCode').value.trim();
+      if (tot || bcode) {
+        const { data: ex } = await sb.from('tab_metadata').select('*').eq('tab_id', target).single();
+        await sb.from('tab_metadata').upsert({ tab_id: target, display_title: ex?.display_title || target.toUpperCase(), current_date_badge: ex?.current_date_badge || new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }).toUpperCase(), total_odds: tot || ex?.total_odds || '', booking_code: bcode || ex?.booking_code || '', bg_class: ex?.bg_class || '' }, { onConflict: 'tab_id' });
+      }
+      showToast(`Saved ${valid.length} match(es) to ${target}.`);
+      document.getElementById('extractedResultsWrap').classList.add('hidden');
+      await refreshAdminPanels(); await loadTabData(state.activeTab);
+    };
+
+    document.getElementById('manualDividerChk').onchange = (e) => {
+      document.getElementById('manualDividerWrap').classList.toggle('hidden', !e.target.checked);
+      document.getElementById('manualMatchFields').classList.toggle('hidden', e.target.checked);
+    };
+    document.getElementById('addMultiCodeRowBtn').onclick = () => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;';
+      row.innerHTML = '<input type="text" placeholder="Bookmaker" class="mc-comp field-input" /><input type="text" placeholder="Code" class="mc-code field-input" />';
+      document.getElementById('manualMultiCodesList').appendChild(row);
+    };
+    document.getElementById('manualAddForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const target = document.getElementById('adminTargetSection').value;
+      const isDiv = document.getElementById('manualDividerChk').checked;
+      let payload;
+      if (isDiv) {
+        payload = { tab_id: target, is_divider: true, divider_text: document.getElementById('manualDividerText').value.trim(), match_teams: '', pick: '', odds: '', status: 'pending' };
+      } else {
+        const mc = [];
+        document.querySelectorAll('#manualMultiCodesList > div').forEach(div => {
+          const c = div.querySelector('.mc-comp').value.trim();
+          const k = div.querySelector('.mc-code').value.trim();
+          if (c && k) mc.push({ company: c, code: k });
+        });
+        payload = { tab_id: target, league_tag: document.getElementById('manualLeague').value.trim(), match_teams: document.getElementById('manualMatch').value.trim(), pick: document.getElementById('manualPick').value.trim(), odds: document.getElementById('manualOdds').value.trim(), status: document.getElementById('manualStatus').value, is_divider: false, booking_codes: mc.length ? mc : null };
+      }
+      const { error } = await sb.from('tips').insert([payload]);
+      if (error) return showToast(error.message, true);
+      e.target.reset(); document.getElementById('manualMultiCodesList').innerHTML = '';
+      showToast('Match added!');
+      await refreshAdminPanels(); await loadTabData(state.activeTab);
+    };
+
+    document.getElementById('manageSectionSelect').onchange = (e) => loadManageSection(e.target.value);
+    document.getElementById('saveSectionMetaBtn').onclick = async () => {
+      const tabId = document.getElementById('manageSectionSelect').value;
+      const { error } = await sb.from('tab_metadata').upsert({ tab_id: tabId, display_title: document.getElementById('metaTitleInput').value.trim(), current_date_badge: document.getElementById('metaDateInput').value.trim(), total_odds: document.getElementById('metaTotalOddsInput').value.trim(), booking_code: document.getElementById('metaBookingCodeInput').value.trim(), bg_class: document.getElementById('metaBgUrlInput').value.trim() }, { onConflict: 'tab_id' });
+      if (error) return showToast(error.message, true);
+      showToast('Section details saved.'); await loadTabData(state.activeTab);
+    };
+    document.getElementById('clearSectionTipsBtn').onclick = async () => {
+      const tabId = document.getElementById('manageSectionSelect').value;
+      const { error } = await sb.from('tips').delete().eq('tab_id', tabId);
+      if (error) return showToast(error.message, true);
+      showToast('Cleared section matches.'); await loadManageSection(tabId); await loadTabData(state.activeTab);
+    };
+
+    document.getElementById('saveSureCodesMetaBtn').onclick = async () => {
+      const { error } = await sb.from('tab_metadata').upsert({ tab_id: 'sure-codes', display_title: document.getElementById('scMetaTitleInput').value.trim(), current_date_badge: document.getElementById('scMetaDateInput').value.trim(), bg_class: document.getElementById('scMetaBgInput').value.trim() }, { onConflict: 'tab_id' });
+      if (error) return showToast(error.message, true);
+      showToast('Sure Codes header saved.'); await loadTabData(state.activeTab);
+    };
+    document.getElementById('addSureCodeForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const { error } = await sb.from('sure_codes').insert([{ bookmaker_name: document.getElementById('scBookmakerInput').value.trim(), booking_code: document.getElementById('scCodeInput').value.trim(), slip_type: document.getElementById('scSlipTypeInput').value.trim(), odds: document.getElementById('scOddsInput').value.trim(), logo_url: document.getElementById('scLogoUrlInput').value.trim() }]);
+      if (error) return showToast(error.message, true);
+      e.target.reset(); showToast('Sure code added.'); await loadAdminSureCodes(); await loadTabData(state.activeTab);
+    };
+
+    document.getElementById('bookmakerLogoForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bmNameInput').value.trim();
+      const logoUrl = document.getElementById('bmLogoUrlInput').value.trim();
+      const linkUrl = document.getElementById('bmLinkUrlInput').value.trim();
+      const isPrimary = document.getElementById('bmIsPrimaryChk').checked;
+      if (!isSafeHttpUrl(logoUrl)) return showToast('Invalid logo URL.', true);
+      let list = state.bookmakerLogos.map(b => isPrimary ? { ...b, isPrimary: false } : b);
+      const idx = list.findIndex(b => b.name.toLowerCase() === name.toLowerCase());
+      if (idx >= 0) list[idx] = { ...list[idx], name, logoUrl, linkUrl: linkUrl || undefined, isPrimary };
+      else list.push({ id: `${name.toLowerCase().replace(/[^a-z0-9]/g, '')}-${Date.now()}`, name, logoUrl, linkUrl: linkUrl || undefined, isPrimary });
+      const { error } = await sb.from('tab_metadata').upsert({ tab_id: 'bookmaker_logos_config', display_title: 'Bookmaker Logos Config', bg_class: JSON.stringify(list) }, { onConflict: 'tab_id' });
+      if (error) return showToast(error.message, true);
+      state.bookmakerLogos = list; e.target.reset(); renderAdminBookmakerLogos(); renderActiveCard(); showToast('Bookmaker logo saved.');
+    };
+
+    const saveMetaJson = async (tabId, title, obj, msg) => {
+      const { error } = await sb.from('tab_metadata').upsert({ tab_id: tabId, display_title: title, bg_class: JSON.stringify(obj) }, { onConflict: 'tab_id' });
+      if (error) return showToast(error.message, true);
+      await loadGlobalConfigs(); showToast(msg);
+    };
+    document.getElementById('saveBannerBtn').onclick = () => saveMetaJson('sponsored_banner_config', 'Sponsored Banner', { enabled: document.getElementById('bannerEnabledChk').checked, imgUrl: document.getElementById('bannerImgInput').value.trim(), targetUrl: document.getElementById('bannerTargetInput').value.trim() }, 'Banner saved.');
+    document.getElementById('saveShareLinksBtn').onclick = () => saveMetaJson('share_links_config', 'Share Links', { channel: document.getElementById('shareChannelInput').value.trim(), register1: document.getElementById('shareReg1Input').value.trim(), register2: document.getElementById('shareReg2Input').value.trim() }, 'Share links saved.');
+    document.getElementById('saveCommunityBtn').onclick = () => saveMetaJson('community_config', 'Community Links', { brand: document.getElementById('commBrandInput').value.trim(), waChannel: document.getElementById('commWaChannelInput').value.trim(), waGroup1: document.getElementById('commWaGroup1Input').value.trim(), waGroup2: document.getElementById('commWaGroup2Input').value.trim(), telegram: document.getElementById('commTelegramInput').value.trim() }, 'Community links saved.');
+
+    /* Init */
+    (async function init() {
+      applyBackgroundImage(FALLBACK_BG);
+      renderNavTabs();
+      await loadGlobalConfigs();
+      await loadTabData('5-odds');
+      const { data } = await sb.auth.getSession();
+      state.currentUserEmail = data.session?.user?.email || null;
+      updateAuthUi();
+      if ((state.currentUserEmail || '').toLowerCase() === ADMIN_EMAIL && (location.hash === '#admin' || location.search.includes('admin'))) {
+        openAdmin();
+      } else if (!state.currentUserEmail && (location.hash === '#admin' || location.search.includes('admin'))) {
+        openAuthModal('login');
+      }
+      sb.auth.onAuthStateChange((_ev, session) => {
+        state.currentUserEmail = session?.user?.email || null;
+        updateAuthUi();
+      });
+    })();
+  </script>
+</body>
+</html>
