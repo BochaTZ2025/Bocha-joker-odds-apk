@@ -42,6 +42,13 @@ sealed interface SignUpOutcome {
   data object ConfirmationRequired : SignUpOutcome
 }
 
+data class NewTipsCheckResult(
+  val newTips: List<TipDto> = emptyList(),
+  val newSureCodes: List<SureCodeDto> = emptyList()
+) {
+  val hasNewContent: Boolean get() = newTips.isNotEmpty() || newSureCodes.isNotEmpty()
+}
+
 class BochaRepository(
   private val api: SupabaseApi,
   private val sessionStore: SessionStore
@@ -60,8 +67,11 @@ class BochaRepository(
 
   val sessionFlow: Flow<AuthSession?> = sessionStore.sessionFlow
   val promoDismissedFlow: Flow<Boolean> = sessionStore.promoDismissedFlow
+  val notificationsEnabledFlow: Flow<Boolean> = sessionStore.notificationsEnabledFlow
 
   suspend fun setPromoDismissed(dismissed: Boolean) = sessionStore.setPromoDismissed(dismissed)
+  suspend fun setNotificationsEnabled(enabled: Boolean) = sessionStore.setNotificationsEnabled(enabled)
+  suspend fun isNotificationsEnabled(): Boolean = sessionStore.isNotificationsEnabled()
 
   private suspend fun bearerHeader(): String {
     val session = sessionStore.currentSession()
@@ -351,5 +361,56 @@ class BochaRepository(
         bgClass = suggestionListAdapter.toJson(list)
       )
     )
+  }
+
+  suspend fun snapshotLatestTipIds() {
+    val tipsResp = executeWithTokenRefresh { bearer ->
+      api.getLatestTips(bearer = bearer, limit = 1)
+    }
+    val codesResp = executeWithTokenRefresh { bearer ->
+      api.getLatestSureCodes(bearer = bearer, limit = 1)
+    }
+    val (prevTipId, prevCodeId) = sessionStore.getLastSeenIds()
+    val maxTipId = if (tipsResp.isSuccessful) {
+      tipsResp.body()?.firstOrNull()?.id ?: prevTipId
+    } else {
+      prevTipId
+    }
+    val maxCodeId = if (codesResp.isSuccessful) {
+      codesResp.body()?.firstOrNull()?.id ?: prevCodeId
+    } else {
+      prevCodeId
+    }
+    sessionStore.setLastSeenIds(maxTipId, maxCodeId)
+  }
+
+  suspend fun checkForNewAdminTips(): NewTipsCheckResult {
+    val (lastTipId, lastCodeId) = sessionStore.getLastSeenIds()
+    val tipsResp = executeWithTokenRefresh { bearer ->
+      api.getLatestTips(bearer = bearer, limit = 5)
+    }
+    val codesResp = executeWithTokenRefresh { bearer ->
+      api.getLatestSureCodes(bearer = bearer, limit = 3)
+    }
+    val latestTips = if (tipsResp.isSuccessful) tipsResp.body().orEmpty() else emptyList()
+    val latestCodes = if (codesResp.isSuccessful) codesResp.body().orEmpty() else emptyList()
+
+    val maxTipId = latestTips.mapNotNull { it.id }.maxOrNull() ?: lastTipId
+    val maxCodeId = latestCodes.mapNotNull { it.id }.maxOrNull() ?: lastCodeId
+
+    // First baseline check: record current IDs without firing a false notification
+    if (lastTipId == 0L && lastCodeId == 0L) {
+      sessionStore.setLastSeenIds(maxTipId, maxCodeId)
+      return NewTipsCheckResult()
+    }
+
+    val newTips = latestTips.filter { (it.id ?: 0L) > lastTipId && it.isDivider != true }
+    val newCodes = latestCodes.filter { (it.id ?: 0L) > lastCodeId }
+
+    if (maxTipId > lastTipId || maxCodeId > lastCodeId) {
+      sessionStore.setLastSeenIds(maxOf(lastTipId, maxTipId), maxOf(lastCodeId, maxCodeId))
+    }
+
+    return NewTipsCheckResult(newTips = newTips, newSureCodes = newCodes)
   }
 }

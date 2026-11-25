@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -79,6 +80,7 @@ fun BochaDrawerSheet(
   onOpenAuth: () -> Unit,
   onOpenSuggest: () -> Unit,
   onOpenAdmin: () -> Unit,
+  onOpenSettings: () -> Unit,
   onSignOut: () -> Unit,
   onClose: () -> Unit
 ) {
@@ -290,6 +292,18 @@ fun BochaDrawerSheet(
             }
           }
         }
+
+        Spacer(modifier = Modifier.height(6.dp))
+        DrawerActionRow(
+          label = stringResource(R.string.settings_title),
+          icon = Icons.Default.Settings,
+          tint = EmeraldNeon,
+          testTag = "drawer_settings_button",
+          onClick = {
+            onClose()
+            onOpenSettings()
+          }
+        )
       }
 
       HorizontalDivider(color = BorderSubtle)

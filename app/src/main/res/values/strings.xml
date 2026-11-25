@@ -17,4 +17,18 @@
     <string name="loading_odds">Loading today\'s odds…</string>
     <string name="empty_tips">No active tips available today. Check back soon.</string>
     <string name="empty_sure_codes">No sure codes available right now.</string>
+    <string name="cd_open_settings">Open settings</string>
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Manage alert preferences and display options</string>
+    <string name="settings_notifications_header">BETTING TIP ALERTS</string>
+    <string name="settings_notifications_title">New Betting Tips Push Notifications</string>
+    <string name="settings_notifications_desc">Receive alerts whenever the admin posts new daily odds or sure codes.</string>
+    <string name="settings_notifications_enabled_status">Enabled • Listening for new admin tips</string>
+    <string name="settings_notifications_disabled_status">Disabled • Turn on to be notified of new tips</string>
+    <string name="settings_display_header">DISPLAY</string>
+    <string name="settings_promo_bar_title">Show Bottom Promo Bar</string>
+    <string name="settings_promo_bar_desc">Display the exclusive signup bonus bar at the bottom of the feed.</string>
+    <string name="notification_channel_name">New Betting Tips</string>
+    <string name="notification_channel_desc">Alerts when the admin posts new betting tips or sure codes</string>
 </resources>

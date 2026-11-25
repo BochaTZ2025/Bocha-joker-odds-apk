@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.AuthSession
@@ -20,6 +21,9 @@ class SessionStore(private val context: Context) {
     val ACCESS_TOKEN = stringPreferencesKey("auth_access_token")
     val REFRESH_TOKEN = stringPreferencesKey("auth_refresh_token")
     val PROMO_DISMISSED = booleanPreferencesKey("promo_dismissed")
+    val NOTIFICATIONS_ENABLED = booleanPreferencesKey("tip_notifications_enabled")
+    val LAST_SEEN_TIP_ID = longPreferencesKey("last_seen_tip_id")
+    val LAST_SEEN_SURE_CODE_ID = longPreferencesKey("last_seen_sure_code_id")
   }
 
   val sessionFlow: Flow<AuthSession?> = context.dataStore.data.map { prefs ->
@@ -37,7 +41,25 @@ class SessionStore(private val context: Context) {
     prefs[Keys.PROMO_DISMISSED] ?: false
   }
 
+  val notificationsEnabledFlow: Flow<Boolean> = context.dataStore.data.map { prefs ->
+    prefs[Keys.NOTIFICATIONS_ENABLED] ?: false
+  }
+
   suspend fun currentSession(): AuthSession? = sessionFlow.first()
+
+  suspend fun isNotificationsEnabled(): Boolean = notificationsEnabledFlow.first()
+
+  suspend fun getLastSeenIds(): Pair<Long, Long> {
+    val prefs = context.dataStore.data.first()
+    return (prefs[Keys.LAST_SEEN_TIP_ID] ?: 0L) to (prefs[Keys.LAST_SEEN_SURE_CODE_ID] ?: 0L)
+  }
+
+  suspend fun setLastSeenIds(tipId: Long, sureCodeId: Long) {
+    context.dataStore.edit { prefs ->
+      prefs[Keys.LAST_SEEN_TIP_ID] = tipId
+      prefs[Keys.LAST_SEEN_SURE_CODE_ID] = sureCodeId
+    }
+  }
 
   suspend fun saveSession(session: AuthSession) {
     context.dataStore.edit { prefs ->
@@ -58,6 +80,12 @@ class SessionStore(private val context: Context) {
   suspend fun setPromoDismissed(dismissed: Boolean) {
     context.dataStore.edit { prefs ->
       prefs[Keys.PROMO_DISMISSED] = dismissed
+    }
+  }
+
+  suspend fun setNotificationsEnabled(enabled: Boolean) {
+    context.dataStore.edit { prefs ->
+      prefs[Keys.NOTIFICATIONS_ENABLED] = enabled
     }
   }
 }

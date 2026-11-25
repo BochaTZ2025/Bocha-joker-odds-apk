@@ -7,6 +7,7 @@ import android.net.Uri
 import android.util.Log
 import com.example.data.model.ExtractedMatchDraft
 import com.example.data.model.SlipAnalysisResult
+import com.example.firebase.ensureFirebaseInitialized
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.Schema
@@ -60,6 +61,11 @@ class SlipAnalyzerService(private val context: Context) {
   }
 
   suspend fun analyzeSlipImage(imageUri: Uri): SlipAnalysisResult {
+    ensureFirebaseInitialized(context)
+      ?: throw IllegalStateException(
+        "Firebase is not initialized in this build. Make sure app/google-services.json is included when building the APK."
+      )
+
     val bitmap = withContext(Dispatchers.IO) {
       decodeScaledBitmap(imageUri)
     } ?: throw IllegalStateException("Could not decode the selected betting slip image.")

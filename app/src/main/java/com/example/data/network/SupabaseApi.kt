@@ -110,12 +110,28 @@ interface SupabaseApi {
     @Query("tab_id") tabIdEq: String? = null
   ): Response<Unit>
 
+  @GET("rest/v1/tips")
+  suspend fun getLatestTips(
+    @Header("Authorization") bearer: String,
+    @Query("select") select: String = "*",
+    @Query("order") order: String = "id.desc",
+    @Query("limit") limit: Int = 5
+  ): Response<List<TipDto>>
+
   // Sure Codes
   @GET("rest/v1/sure_codes")
   suspend fun getSureCodes(
     @Header("Authorization") bearer: String,
     @Query("select") select: String = "*",
     @Query("order") order: String = "id.asc"
+  ): Response<List<SureCodeDto>>
+
+  @GET("rest/v1/sure_codes")
+  suspend fun getLatestSureCodes(
+    @Header("Authorization") bearer: String,
+    @Query("select") select: String = "*",
+    @Query("order") order: String = "id.desc",
+    @Query("limit") limit: Int = 3
   ): Response<List<SureCodeDto>>
 
   @Headers("Prefer: return=representation")

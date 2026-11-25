@@ -23,6 +23,8 @@ import com.example.data.network.SupabaseApi
 import com.example.data.network.SupabaseConfig
 import com.example.data.repository.BochaRepository
 import com.example.data.repository.SignUpOutcome
+import com.example.notifications.TipNotificationHelper
+import com.example.notifications.TipNotificationScheduler
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -77,12 +79,24 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(promoDismissed = dismissed) }
       }
     }
+    viewModelScope.launch {
+      repository.notificationsEnabledFlow.collect { enabled ->
+        _uiState.update { it.copy(notificationsEnabled = enabled) }
+        val appContext = getApplication<Application>().applicationContext
+        if (enabled && TipNotificationHelper.hasNotificationPermission(appContext)) {
+          TipNotificationScheduler.schedule(appContext)
+        } else if (!enabled) {
+          TipNotificationScheduler.cancel(appContext)
+        }
+      }
+    }
   }
 
   private fun initialLoad() {
     viewModelScope.launch {
       refreshGlobalConfigsQuietly()
       loadTabData(_uiState.value.activeTab)
+      checkNewTipsQuietly()
     }
   }
 
@@ -108,6 +122,23 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
     viewModelScope.launch {
       refreshGlobalConfigsQuietly()
       loadTabData(_uiState.value.activeTab, showRefreshIndicator = true)
+      checkNewTipsQuietly()
+    }
+  }
+
+  private suspend fun checkNewTipsQuietly() {
+    try {
+      val appContext = getApplication<Application>().applicationContext
+      if (!repository.isNotificationsEnabled()) return
+      if (!TipNotificationHelper.hasNotificationPermission(appContext)) return
+      val result = repository.checkForNewAdminTips()
+      if (result.hasNewContent) {
+        TipNotificationHelper.showNewTipsNotification(appContext, result)
+      }
+    } catch (e: CancellationException) {
+      throw e
+    } catch (e: Exception) {
+      Log.w(TAG, "Quiet new-tips check failed", e)
     }
   }
 
@@ -149,6 +180,40 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
 
   fun dismissPromoBar() {
     viewModelScope.launch { repository.setPromoDismissed(true) }
+  }
+
+  fun setPromoBarVisible(visible: Boolean) {
+    viewModelScope.launch { repository.setPromoDismissed(!visible) }
+  }
+
+  fun openSettings() {
+    _uiState.update { it.copy(settingsOpen = true) }
+  }
+
+  fun closeSettings() {
+    _uiState.update { it.copy(settingsOpen = false) }
+  }
+
+  fun setNotificationsEnabled(enabled: Boolean) {
+    viewModelScope.launch {
+      val appContext = getApplication<Application>().applicationContext
+      if (enabled) {
+        try {
+          repository.snapshotLatestTipIds()
+        } catch (e: CancellationException) {
+          throw e
+        } catch (e: Exception) {
+          Log.w(TAG, "Could not snapshot latest tip IDs", e)
+        }
+        repository.setNotificationsEnabled(true)
+        TipNotificationScheduler.schedule(appContext)
+        showToast("Push notifications enabled for new betting tips.")
+      } else {
+        repository.setNotificationsEnabled(false)
+        TipNotificationScheduler.cancel(appContext)
+        showToast("Push notifications disabled.")
+      }
+    }
   }
 
   fun showToast(message: String, isError: Boolean = false) {

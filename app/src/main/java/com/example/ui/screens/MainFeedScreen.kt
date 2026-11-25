@@ -37,6 +37,7 @@ import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Button
@@ -112,6 +113,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun MainFeedScreen(
+  initialTabId: String? = null,
   viewModel: BochaViewModel = viewModel()
 ) {
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -119,6 +121,12 @@ fun MainFeedScreen(
   val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
   val scope = rememberCoroutineScope()
   val snackbarHostState = remember { SnackbarHostState() }
+
+  LaunchedEffect(initialTabId) {
+    if (!initialTabId.isNullOrBlank()) {
+      viewModel.selectTab(TipTabId.fromId(initialTabId))
+    }
+  }
 
   LaunchedEffect(Unit) {
     viewModel.toasts.collect { toast ->
@@ -145,6 +153,7 @@ fun MainFeedScreen(
         onOpenAuth = { viewModel.openAuthModal() },
         onOpenSuggest = viewModel::openSuggestModal,
         onOpenAdmin = viewModel::openAdminConsole,
+        onOpenSettings = viewModel::openSettings,
         onSignOut = viewModel::signOut,
         onClose = { scope.launch { drawerState.close() } }
       )
@@ -224,6 +233,26 @@ fun MainFeedScreen(
                     )
                   )
                 }
+                Spacer(modifier = Modifier.weight(1f))
+                NavigationRailItem(
+                  selected = uiState.settingsOpen,
+                  onClick = viewModel::openSettings,
+                  icon = {
+                    Icon(
+                      Icons.Default.Settings,
+                      contentDescription = stringResource(R.string.cd_open_settings)
+                    )
+                  },
+                  label = { Text(stringResource(R.string.settings_title), fontSize = 10.sp) },
+                  colors = NavigationRailItemDefaults.colors(
+                    selectedIconColor = Color.White,
+                    selectedTextColor = EmeraldNeon,
+                    indicatorColor = BochaGreen,
+                    unselectedIconColor = TextSecondary,
+                    unselectedTextColor = TextMuted
+                  ),
+                  modifier = Modifier.padding(bottom = 8.dp)
+                )
               }
             }
 
@@ -239,6 +268,7 @@ fun MainFeedScreen(
                 onOpenMenu = { scope.launch { drawerState.open() } },
                 onHome = { viewModel.selectTab(TipTabId.FIVE_ODDS) },
                 onRefresh = viewModel::refreshCurrentTab,
+                onOpenSettings = viewModel::openSettings,
                 onSuggest = viewModel::openSuggestModal,
                 onAdmin = viewModel::openAdminConsole,
                 onSignOut = viewModel::signOut,
@@ -311,6 +341,22 @@ fun MainFeedScreen(
   if (uiState.adminOpen && uiState.isAdmin) {
     AdminConsoleSheet(uiState = uiState, viewModel = viewModel)
   }
+
+  if (uiState.settingsOpen) {
+    SettingsScreen(
+      notificationsEnabled = uiState.notificationsEnabled,
+      promoBarVisible = !uiState.promoDismissed,
+      onToggleNotifications = viewModel::setNotificationsEnabled,
+      onTogglePromoBar = viewModel::setPromoBarVisible,
+      onPermissionDenied = {
+        viewModel.showToast(
+          "Notification permission is required to alert you when new tips are posted.",
+          isError = true
+        )
+      },
+      onClose = viewModel::closeSettings
+    )
+  }
 }
 
 @Composable
@@ -319,6 +365,7 @@ private fun BochaTopBar(
   onOpenMenu: () -> Unit,
   onHome: () -> Unit,
   onRefresh: () -> Unit,
+  onOpenSettings: () -> Unit,
   onSuggest: () -> Unit,
   onAdmin: () -> Unit,
   onSignOut: () -> Unit,
@@ -403,6 +450,25 @@ private fun BochaTopBar(
               modifier = Modifier.size(16.dp)
             )
           }
+        }
+      }
+
+      Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = Color(0x99121212),
+        border = BorderStroke(1.dp, if (uiState.notificationsEnabled) BorderEmerald else BorderSubtle),
+        onClick = onOpenSettings,
+        modifier = Modifier
+          .minimumInteractiveComponentSize()
+          .testTag("top_settings_button")
+      ) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(8.dp)) {
+          Icon(
+            Icons.Default.Settings,
+            contentDescription = stringResource(R.string.cd_open_settings),
+            tint = if (uiState.notificationsEnabled) EmeraldNeon else TextSecondary,
+            modifier = Modifier.size(16.dp)
+          )
         }
       }
 

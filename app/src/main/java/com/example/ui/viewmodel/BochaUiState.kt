@@ -61,6 +61,8 @@ data class BochaUiState(
   val isAdmin: Boolean = false,
   val globalConfigs: GlobalConfigs = GlobalConfigs(),
   val promoDismissed: Boolean = false,
+  val notificationsEnabled: Boolean = false,
+  val settingsOpen: Boolean = false,
   val authModalOpen: Boolean = false,
   val authMode: AuthMode = AuthMode.REGISTER,
   val authBusy: Boolean = false,
