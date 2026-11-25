@@ -23,10 +23,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.AdminPanelSettings
@@ -84,13 +85,12 @@ import com.example.data.model.isSafeHttpUrl
 import com.example.data.network.SupabaseConfig
 import com.example.ui.components.BochaDrawerSheet
 import com.example.ui.components.BookingCodesBox
-import com.example.ui.components.DividerRowCard
 import com.example.ui.components.GradientStadiumScrim
-import com.example.ui.components.InFeedPromoCard
-import com.example.ui.components.MatchTipCard
 import com.example.ui.components.SponsoredBannerCard
 import com.example.ui.components.StickyPromoBar
-import com.example.ui.components.SureCodeCard
+import com.example.ui.components.SureCodesCompactTable
+import com.example.ui.components.TableTextShadow
+import com.example.ui.components.TipsCompactTable
 import com.example.ui.components.copyToClipboard
 import com.example.ui.components.openExternalUrl
 import com.example.ui.components.shareTextViaIntent
@@ -99,7 +99,6 @@ import com.example.ui.theme.BochaGreenBright
 import com.example.ui.theme.BorderEmerald
 import com.example.ui.theme.BorderSubtle
 import com.example.ui.theme.EmeraldNeon
-import com.example.ui.theme.LostRed
 import com.example.ui.theme.LostRedSoft
 import com.example.ui.theme.MonoTabularStyle
 import com.example.ui.theme.ObsidianBg
@@ -195,7 +194,7 @@ fun MainFeedScreen(
           Row(modifier = Modifier.fillMaxSize()) {
             if (isWide) {
               NavigationRail(
-                containerColor = ObsidianSurface.copy(alpha = 0.88f),
+                containerColor = ObsidianSurface.copy(alpha = 0.72f),
                 contentColor = Color.White,
                 modifier = Modifier
                   .fillMaxHeight()
@@ -329,7 +328,7 @@ private fun BochaTopBar(
   Row(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.SpaceBetween,
-    modifier = modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+    modifier = modifier.padding(horizontal = 8.dp, vertical = 4.dp)
   ) {
     Row(
       verticalAlignment = Alignment.CenterVertically,
@@ -340,8 +339,8 @@ private fun BochaTopBar(
         onClick = onOpenMenu,
         modifier = Modifier
           .minimumInteractiveComponentSize()
-          .clip(RoundedCornerShape(10.dp))
-          .background(Color(0xD9121212))
+          .clip(RoundedCornerShape(8.dp))
+          .background(Color(0x99121212))
           .testTag("top_menu_button")
       ) {
         Icon(
@@ -353,22 +352,25 @@ private fun BochaTopBar(
 
       Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
         modifier = Modifier
           .clip(RoundedCornerShape(8.dp))
           .clickable(onClick = onHome)
-          .padding(horizontal = 4.dp, vertical = 6.dp)
+          .padding(horizontal = 4.dp, vertical = 4.dp)
           .testTag("brand_home_button")
       ) {
         Icon(
           imageVector = Icons.Default.WorkspacePremium,
           contentDescription = null,
           tint = EmeraldNeon,
-          modifier = Modifier.size(18.dp)
+          modifier = Modifier.size(16.dp)
         )
         Text(
           text = stringResource(R.string.brand_banner_title),
-          style = MaterialTheme.typography.titleSmall,
+          style = MaterialTheme.typography.titleSmall.copy(
+            fontSize = 12.5.sp,
+            shadow = TableTextShadow
+          ),
           color = EmeraldNeon,
           fontWeight = FontWeight.ExtraBold,
           maxLines = 1,
@@ -379,26 +381,26 @@ private fun BochaTopBar(
 
     Row(
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(6.dp)
+      horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
       Surface(
-        shape = RoundedCornerShape(10.dp),
-        color = Color(0xD9121212),
+        shape = RoundedCornerShape(8.dp),
+        color = Color(0x99121212),
         border = BorderStroke(1.dp, BorderEmerald),
         onClick = onRefresh,
         modifier = Modifier
           .minimumInteractiveComponentSize()
           .testTag("top_refresh_button")
       ) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(10.dp)) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(8.dp)) {
           if (uiState.isRefreshing) {
-            CircularProgressIndicator(color = EmeraldNeon, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+            CircularProgressIndicator(color = EmeraldNeon, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
           } else {
             Icon(
               Icons.Default.Refresh,
               contentDescription = stringResource(R.string.cd_refresh_tips),
               tint = EmeraldNeon,
-              modifier = Modifier.size(18.dp)
+              modifier = Modifier.size(16.dp)
             )
           }
         }
@@ -406,27 +408,27 @@ private fun BochaTopBar(
 
       if (uiState.currentUserEmail != null) {
         Surface(
-          shape = RoundedCornerShape(10.dp),
-          color = Color(0xD9121212),
+          shape = RoundedCornerShape(8.dp),
+          color = Color(0x99121212),
           border = BorderStroke(1.dp, BorderEmerald),
           onClick = onSuggest,
           modifier = Modifier
             .minimumInteractiveComponentSize()
             .testTag("top_suggest_button")
         ) {
-          Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(10.dp)) {
+          Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(8.dp)) {
             Icon(
               Icons.Default.Lightbulb,
               contentDescription = "Suggest Match",
               tint = EmeraldNeon,
-              modifier = Modifier.size(18.dp)
+              modifier = Modifier.size(16.dp)
             )
           }
         }
 
         if (uiState.isAdmin) {
           Surface(
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(8.dp),
             color = BochaGreen,
             border = BorderStroke(1.dp, BorderEmerald),
             onClick = onAdmin,
@@ -437,13 +439,13 @@ private fun BochaTopBar(
             Row(
               verticalAlignment = Alignment.CenterVertically,
               horizontalArrangement = Arrangement.spacedBy(4.dp),
-              modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)
+              modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
             ) {
               Icon(
                 Icons.Default.AdminPanelSettings,
                 contentDescription = "Admin Console",
                 tint = Color.White,
-                modifier = Modifier.size(17.dp)
+                modifier = Modifier.size(16.dp)
               )
               Text("Admin", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
@@ -451,26 +453,26 @@ private fun BochaTopBar(
         }
 
         Surface(
-          shape = RoundedCornerShape(10.dp),
-          color = Color(0xD9121212),
+          shape = RoundedCornerShape(8.dp),
+          color = Color(0x99121212),
           border = BorderStroke(1.dp, BorderSubtle),
           onClick = onSignOut,
           modifier = Modifier
             .minimumInteractiveComponentSize()
             .testTag("top_sign_out_button")
         ) {
-          Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(10.dp)) {
+          Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(8.dp)) {
             Icon(
               Icons.AutoMirrored.Filled.ExitToApp,
               contentDescription = "Sign Out",
               tint = LostRedSoft,
-              modifier = Modifier.size(18.dp)
+              modifier = Modifier.size(16.dp)
             )
           }
         }
       } else {
         Surface(
-          shape = RoundedCornerShape(10.dp),
+          shape = RoundedCornerShape(8.dp),
           color = BochaGreen,
           border = BorderStroke(1.dp, BorderEmerald),
           onClick = onAuth,
@@ -480,11 +482,11 @@ private fun BochaTopBar(
         ) {
           Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
           ) {
-            Icon(Icons.Default.PersonAdd, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-            Text("Sign In", color = Color.White, fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold)
+            Icon(Icons.Default.PersonAdd, contentDescription = null, tint = Color.White, modifier = Modifier.size(15.dp))
+            Text("Sign In", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
           }
         }
       }
@@ -499,26 +501,27 @@ private fun SectionTabsRow(
   modifier: Modifier = Modifier
 ) {
   LazyRow(
-    horizontalArrangement = Arrangement.spacedBy(8.dp),
-    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+    horizontalArrangement = Arrangement.spacedBy(6.dp),
+    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 3.dp),
     modifier = modifier
   ) {
     items(TipTabId.entries) { tab ->
       val selected = tab == activeTab
       Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = if (selected) BochaGreen else Color.Black.copy(alpha = 0.64f),
+        shape = RoundedCornerShape(18.dp),
+        color = if (selected) BochaGreen else Color.Black.copy(alpha = 0.40f),
         border = BorderStroke(1.dp, if (selected) EmeraldNeon else BorderSubtle),
         onClick = { onSelect(tab) },
         modifier = Modifier
-          .height(38.dp)
+          .height(32.dp)
           .testTag("tab_chip_${tab.id}")
       ) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 14.dp)) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp)) {
           Text(
             text = tab.label,
+            style = MaterialTheme.typography.labelMedium.copy(shadow = TableTextShadow),
             color = Color.White,
-            fontSize = 11.5.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold
           )
         }
@@ -538,225 +541,219 @@ private fun FeedContentBody(
   onOpenSuggest: () -> Unit,
   modifier: Modifier = Modifier
 ) {
-  LazyColumn(
-    contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 4.dp, bottom = 18.dp),
-    verticalArrangement = Arrangement.spacedBy(10.dp),
+  Column(
+    verticalArrangement = Arrangement.spacedBy(6.dp),
     modifier = modifier
+      .verticalScroll(rememberScrollState())
+      .padding(horizontal = 8.dp, vertical = 4.dp)
   ) {
     if (uiState.globalConfigs.bannerConfig.enabled && isSafeHttpUrl(uiState.globalConfigs.bannerConfig.imgUrl)) {
-      item(key = "sponsored_banner") {
-        SponsoredBannerCard(
-          banner = uiState.globalConfigs.bannerConfig,
-          onClick = { onOpenLink(uiState.globalConfigs.bannerConfig.targetUrl) }
-        )
-      }
+      SponsoredBannerCard(
+        banner = uiState.globalConfigs.bannerConfig,
+        onClick = { onOpenLink(uiState.globalConfigs.bannerConfig.targetUrl) }
+      )
     }
 
-    item(key = "main_odds_card") {
-      val successState = uiState.tabLoadState as? TabLoadState.Success
-      val meta = successState?.metadata
-      val cardTitle = (meta?.displayTitle?.takeIf { it.isNotBlank() } ?: uiState.activeTab.label).uppercase()
-      val dateBadge = meta?.currentDateBadge?.takeIf { it.isNotBlank() } ?: "TODAY"
-      val totalOdds = meta?.totalOdds?.takeIf { it.isNotBlank() }
+    val successState = uiState.tabLoadState as? TabLoadState.Success
+    val meta = successState?.metadata
+    val cardTitle = (meta?.displayTitle?.takeIf { it.isNotBlank() } ?: uiState.activeTab.label).uppercase()
+    val dateBadge = meta?.currentDateBadge?.takeIf { it.isNotBlank() } ?: "TODAY"
+    val totalOdds = meta?.totalOdds?.takeIf { it.isNotBlank() }
 
-      Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = Color.Black.copy(alpha = 0.58f),
-        border = BorderStroke(1.dp, BorderSubtle),
-        modifier = Modifier
-          .fillMaxWidth()
-          .testTag("main_odds_card")
+    Surface(
+      shape = RoundedCornerShape(12.dp),
+      color = Color.Black.copy(alpha = 0.26f),
+      border = BorderStroke(1.dp, BorderSubtle),
+      modifier = Modifier
+        .fillMaxWidth()
+        .testTag("main_odds_card")
+    ) {
+      Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
       ) {
-        Column(
-          horizontalAlignment = Alignment.CenterHorizontally,
-          verticalArrangement = Arrangement.spacedBy(10.dp),
-          modifier = Modifier.padding(12.dp)
-        ) {
-          Text(
-            text = cardTitle,
-            style = MaterialTheme.typography.titleLarge,
-            color = EmeraldNeon,
-            textAlign = TextAlign.Center
-          )
+        Text(
+          text = cardTitle,
+          style = MaterialTheme.typography.titleMedium.copy(
+            fontSize = 17.sp,
+            shadow = TableTextShadow
+          ),
+          color = EmeraldNeon,
+          fontWeight = FontWeight.ExtraBold,
+          textAlign = TextAlign.Center
+        )
 
-          FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-          ) {
-            Surface(shape = RoundedCornerShape(20.dp), color = BochaGreen) {
+        FlowRow(
+          horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+          verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+          Surface(shape = RoundedCornerShape(20.dp), color = BochaGreen) {
+            Text(
+              text = dateBadge,
+              color = Color.White,
+              fontSize = 11.sp,
+              fontWeight = FontWeight.Bold,
+              modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+            )
+          }
+          if (totalOdds != null) {
+            Surface(
+              shape = RoundedCornerShape(20.dp),
+              color = BochaGreen.copy(alpha = 0.88f),
+              border = BorderStroke(1.dp, BorderEmerald)
+            ) {
               Text(
-                text = dateBadge,
+                text = "Today's Total Odds: $totalOdds",
+                style = MonoTabularStyle.copy(fontSize = 11.sp),
                 color = Color.White,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp)
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
               )
             }
-            if (totalOdds != null) {
+          }
+        }
+
+        val allSureStr = successState?.sureCodes
+          ?.filter { !it.bookingCode.isNullOrBlank() }
+          ?.joinToString(" | ") { "${it.bookmakerName.orEmpty()}: ${it.bookingCode.orEmpty()}" }
+          .orEmpty()
+
+        if ((uiState.activeTab == TipTabId.SURE_CODES && allSureStr.isNotBlank()) || uiState.currentUserEmail != null) {
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+          ) {
+            if (uiState.activeTab == TipTabId.SURE_CODES && allSureStr.isNotBlank()) {
               Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = BochaGreen.copy(alpha = 0.9f),
-                border = BorderStroke(1.dp, BorderEmerald)
+                shape = RoundedCornerShape(18.dp),
+                color = BochaGreenBright,
+                onClick = { onCopyCode(allSureStr) },
+                modifier = Modifier.testTag("copy_all_sure_codes_button")
               ) {
-                Text(
-                  text = "Today's Total Odds: $totalOdds",
-                  style = MonoTabularStyle.copy(fontSize = 12.sp),
-                  color = Color.White,
-                  modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp)
-                )
+                Row(
+                  verticalAlignment = Alignment.CenterVertically,
+                  modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                ) {
+                  Icon(Icons.Default.ContentCopy, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp))
+                  Spacer(modifier = Modifier.width(5.dp))
+                  Text("Copy All Sure Codes", color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold)
+                }
+              }
+            }
+
+            if (uiState.currentUserEmail != null) {
+              Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = BochaGreen,
+                onClick = onOpenSuggest,
+                modifier = Modifier.testTag("bulk_suggest_match_button")
+              ) {
+                Row(
+                  verticalAlignment = Alignment.CenterVertically,
+                  modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                ) {
+                  Icon(Icons.Default.Lightbulb, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp))
+                  Spacer(modifier = Modifier.width(5.dp))
+                  Text("Suggest Match", color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold)
+                }
               }
             }
           }
+        }
 
-          val allSureStr = successState?.sureCodes
-            ?.filter { !it.bookingCode.isNullOrBlank() }
-            ?.joinToString(" | ") { "${it.bookmakerName.orEmpty()}: ${it.bookingCode.orEmpty()}" }
-            .orEmpty()
-
-          if ((uiState.activeTab == TipTabId.SURE_CODES && allSureStr.isNotBlank()) || uiState.currentUserEmail != null) {
-            FlowRow(
-              horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-              verticalArrangement = Arrangement.spacedBy(6.dp)
+        when (val state = uiState.tabLoadState) {
+          TabLoadState.Loading -> {
+            Column(
+              horizontalAlignment = Alignment.CenterHorizontally,
+              verticalArrangement = Arrangement.spacedBy(8.dp),
+              modifier = Modifier.padding(vertical = 24.dp)
             ) {
-              if (uiState.activeTab == TipTabId.SURE_CODES && allSureStr.isNotBlank()) {
-                Button(
-                  onClick = { onCopyCode(allSureStr) },
-                  shape = RoundedCornerShape(20.dp),
-                  colors = ButtonDefaults.buttonColors(containerColor = BochaGreenBright, contentColor = Color.White),
-                  contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-                  modifier = Modifier
-                    .minimumInteractiveComponentSize()
-                    .testTag("copy_all_sure_codes_button")
-                ) {
-                  Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
-                  Spacer(modifier = Modifier.width(6.dp))
-                  Text("Copy All Sure Codes", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
-                }
-              }
+              CircularProgressIndicator(color = EmeraldNeon)
+              Text(
+                text = stringResource(R.string.loading_odds),
+                style = MaterialTheme.typography.bodySmall.copy(shadow = TableTextShadow),
+                color = TextSecondary
+              )
+            }
+          }
 
-              if (uiState.currentUserEmail != null) {
-                Button(
-                  onClick = onOpenSuggest,
-                  shape = RoundedCornerShape(20.dp),
-                  colors = ButtonDefaults.buttonColors(containerColor = BochaGreen, contentColor = Color.White),
-                  contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-                  modifier = Modifier
-                    .minimumInteractiveComponentSize()
-                    .testTag("bulk_suggest_match_button")
-                ) {
-                  Icon(Icons.Default.Lightbulb, contentDescription = null, modifier = Modifier.size(14.dp))
-                  Spacer(modifier = Modifier.width(6.dp))
-                  Text("Suggest Match", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
-                }
+          is TabLoadState.Error -> {
+            Column(
+              horizontalAlignment = Alignment.CenterHorizontally,
+              verticalArrangement = Arrangement.spacedBy(8.dp),
+              modifier = Modifier.padding(vertical = 20.dp)
+            ) {
+              Text(
+                text = state.message,
+                color = LostRedSoft,
+                style = MaterialTheme.typography.bodySmall.copy(shadow = TableTextShadow),
+                textAlign = TextAlign.Center
+              )
+              Button(
+                onClick = onRetry,
+                colors = ButtonDefaults.buttonColors(containerColor = BochaGreen, contentColor = Color.White),
+                modifier = Modifier.testTag("retry_load_button")
+              ) {
+                Text("Retry", fontWeight = FontWeight.Bold)
               }
             }
           }
 
-          when (val state = uiState.tabLoadState) {
-            TabLoadState.Loading -> {
-              Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.padding(vertical = 32.dp)
-              ) {
-                CircularProgressIndicator(color = EmeraldNeon)
-                Text(
-                  text = stringResource(R.string.loading_odds),
-                  style = MaterialTheme.typography.bodySmall,
-                  color = TextSecondary
-                )
-              }
-            }
-
-            is TabLoadState.Error -> {
-              Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.padding(vertical = 24.dp)
-              ) {
-                Text(
-                  text = state.message,
-                  color = LostRedSoft,
-                  style = MaterialTheme.typography.bodySmall,
-                  textAlign = TextAlign.Center
-                )
-                Button(
-                  onClick = onRetry,
-                  colors = ButtonDefaults.buttonColors(containerColor = BochaGreen, contentColor = Color.White),
-                  modifier = Modifier.testTag("retry_load_button")
-                ) {
-                  Text("Retry", fontWeight = FontWeight.Bold)
-                }
-              }
-            }
-
-            is TabLoadState.Success -> {
-              if (uiState.activeTab == TipTabId.SURE_CODES) {
-                if (state.sureCodes.isEmpty()) {
-                  EmptyTipsPlaceholder(stringResource(R.string.empty_sure_codes))
-                } else {
-                  Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    state.sureCodes.forEach { codeItem ->
-                      SureCodeCard(
-                        item = codeItem,
-                        resolvedLogo = uiState.resolveBookmaker(codeItem.bookmakerName),
-                        onCopy = onCopyCode,
-                        onShare = onShareCode,
-                        onOpenLink = onOpenLink
-                      )
-                    }
-                  }
-                }
+          is TabLoadState.Success -> {
+            if (uiState.activeTab == TipTabId.SURE_CODES) {
+              if (state.sureCodes.isEmpty()) {
+                EmptyTipsPlaceholder(stringResource(R.string.empty_sure_codes))
               } else {
-                if (state.tips.isEmpty()) {
-                  EmptyTipsPlaceholder(stringResource(R.string.empty_tips))
-                } else {
-                  Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    state.tips.forEach { tip ->
-                      if (tip.isDivider == true) {
-                        DividerRowCard(tip.dividerText.orEmpty())
-                      } else {
-                        MatchTipCard(tip)
-                      }
-                    }
-                    if (uiState.activeTab == TipTabId.FIVE_ODDS) {
-                      InFeedPromoCard(
-                        onClaimClick = { onOpenLink(uiState.globalConfigs.shareLinks.register1) }
-                      )
-                    }
-                  }
-                }
-
-                val multiCodes = remember(state.tips) {
-                  state.tips.flatMap { it.bookingCodes.orEmpty() }
-                    .filter { !it.company.isNullOrBlank() && !it.code.isNullOrBlank() }
-                }
-
-                BookingCodesBox(
-                  mainCode = state.metadata?.bookingCode,
-                  primaryBookmaker = uiState.primaryBookmaker(),
-                  multiCodes = multiCodes,
+                SureCodesCompactTable(
+                  sureCodes = state.sureCodes,
                   resolveBookmaker = uiState::resolveBookmaker,
                   onCopy = onCopyCode,
                   onShare = onShareCode,
                   onOpenLink = onOpenLink
                 )
               }
+            } else {
+              if (state.tips.isEmpty()) {
+                EmptyTipsPlaceholder(stringResource(R.string.empty_tips))
+              } else {
+                TipsCompactTable(
+                  tips = state.tips,
+                  showInFeedPromo = uiState.activeTab == TipTabId.FIVE_ODDS,
+                  onClaimPromoClick = { onOpenLink(uiState.globalConfigs.shareLinks.register1) }
+                )
+              }
+
+              val multiCodes = remember(state.tips) {
+                state.tips.flatMap { it.bookingCodes.orEmpty() }
+                  .filter { !it.company.isNullOrBlank() && !it.code.isNullOrBlank() }
+              }
+
+              BookingCodesBox(
+                mainCode = state.metadata?.bookingCode,
+                primaryBookmaker = uiState.primaryBookmaker(),
+                multiCodes = multiCodes,
+                resolveBookmaker = uiState::resolveBookmaker,
+                onCopy = onCopyCode,
+                onShare = onShareCode,
+                onOpenLink = onOpenLink
+              )
             }
           }
-
-          Text(
-            text = if (uiState.activeTab == TipTabId.SURE_CODES) {
-              stringResource(R.string.footer_sure_codes)
-            } else {
-              stringResource(R.string.footer_good_luck)
-            },
-            style = MaterialTheme.typography.bodySmall,
-            color = TextSecondary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 4.dp)
-          )
         }
+
+        Text(
+          text = if (uiState.activeTab == TipTabId.SURE_CODES) {
+            stringResource(R.string.footer_sure_codes)
+          } else {
+            stringResource(R.string.footer_good_luck)
+          },
+          style = MaterialTheme.typography.bodySmall.copy(
+            fontSize = 10.5.sp,
+            shadow = TableTextShadow
+          ),
+          color = Color.White,
+          textAlign = TextAlign.Center
+        )
       }
     }
   }
@@ -769,17 +766,17 @@ private fun EmptyTipsPlaceholder(message: String) {
     verticalArrangement = Arrangement.spacedBy(8.dp),
     modifier = Modifier
       .fillMaxWidth()
-      .padding(vertical = 28.dp)
+      .padding(vertical = 22.dp)
   ) {
     Icon(
       imageVector = Icons.Default.SportsSoccer,
       contentDescription = null,
-      tint = EmeraldNeon.copy(alpha = 0.65f),
-      modifier = Modifier.size(34.dp)
+      tint = EmeraldNeon.copy(alpha = 0.8f),
+      modifier = Modifier.size(30.dp)
     )
     Text(
       text = message,
-      style = MaterialTheme.typography.bodySmall,
+      style = MaterialTheme.typography.bodySmall.copy(shadow = TableTextShadow),
       color = TextSecondary,
       textAlign = TextAlign.Center
     )
