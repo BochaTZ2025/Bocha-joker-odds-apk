@@ -68,6 +68,18 @@ data class TipStatusUpdatePayload(
 )
 
 @JsonClass(generateAdapter = true)
+data class TipUpdatePayload(
+  @Json(name = "league_tag") val leagueTag: String? = null,
+  @Json(name = "match_teams") val matchTeams: String,
+  @Json(name = "pick") val pick: String,
+  @Json(name = "odds") val odds: String,
+  @Json(name = "status") val status: String = "pending",
+  @Json(name = "is_divider") val isDivider: Boolean = false,
+  @Json(name = "divider_text") val dividerText: String? = null,
+  @Json(name = "booking_codes") val bookingCodes: List<BookingCodeEntry>? = null
+)
+
+@JsonClass(generateAdapter = true)
 data class SureCodeDto(
   @Json(name = "id") val id: Long? = null,
   @Json(name = "bookmaker_name") val bookmakerName: String? = null,

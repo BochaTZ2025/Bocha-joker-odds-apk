@@ -10,6 +10,7 @@ import com.example.data.model.TabMetadataDto
 import com.example.data.model.TipDto
 import com.example.data.model.TipInsertPayload
 import com.example.data.model.TipStatusUpdatePayload
+import com.example.data.model.TipUpdatePayload
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import okhttp3.OkHttpClient
@@ -101,6 +102,14 @@ interface SupabaseApi {
     @Header("Authorization") bearer: String,
     @Query("id") idEq: String,
     @Body payload: TipStatusUpdatePayload
+  ): Response<List<TipDto>>
+
+  @Headers("Prefer: return=representation")
+  @PATCH("rest/v1/tips")
+  suspend fun updateTip(
+    @Header("Authorization") bearer: String,
+    @Query("id") idEq: String,
+    @Body payload: TipUpdatePayload
   ): Response<List<TipDto>>
 
   @DELETE("rest/v1/tips")

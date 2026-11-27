@@ -17,6 +17,7 @@ import com.example.data.model.SureCodeInsertPayload
 import com.example.data.model.TabMetadataDto
 import com.example.data.model.TipInsertPayload
 import com.example.data.model.TipTabId
+import com.example.data.model.TipUpdatePayload
 import com.example.data.model.UserSuggestion
 import com.example.data.model.isSafeHttpUrl
 import com.example.data.network.SupabaseApi
@@ -779,6 +780,67 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
         throw e
       } catch (e: Exception) {
         showToast(e.localizedMessage ?: "Update failed.", true)
+      }
+    }
+  }
+
+  fun updateTip(
+    tipId: Long,
+    isDivider: Boolean,
+    dividerText: String,
+    league: String,
+    matchTeams: String,
+    pick: String,
+    odds: String,
+    status: String,
+    multiCodes: List<BookingCodeEntry>,
+    onSuccess: () -> Unit
+  ) {
+    if (isDivider && dividerText.isBlank()) {
+      showToast("Enter divider label.", true)
+      return
+    }
+    if (!isDivider && matchTeams.isBlank()) {
+      showToast("Enter match teams.", true)
+      return
+    }
+    viewModelScope.launch {
+      _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = true)) }
+      try {
+        val cleanedCodes = multiCodes.filter { !it.company.isNullOrBlank() && !it.code.isNullOrBlank() }
+        val payload = if (isDivider) {
+          TipUpdatePayload(
+            leagueTag = "",
+            matchTeams = "",
+            pick = "",
+            odds = "",
+            status = "pending",
+            isDivider = true,
+            dividerText = dividerText.trim(),
+            bookingCodes = null
+          )
+        } else {
+          TipUpdatePayload(
+            leagueTag = league.trim(),
+            matchTeams = matchTeams.trim(),
+            pick = pick.trim(),
+            odds = odds.trim(),
+            status = status,
+            isDivider = false,
+            dividerText = null,
+            bookingCodes = cleanedCodes.ifEmpty { null }
+          )
+        }
+        repository.updateTip(tipId, payload)
+        showToast("Match updated.")
+        onSuccess()
+        selectManageSection(_uiState.value.adminState.manageSection)
+        loadTabData(_uiState.value.activeTab)
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = false)) }
+        showToast(e.localizedMessage ?: "Failed updating match.", true)
       }
     }
   }

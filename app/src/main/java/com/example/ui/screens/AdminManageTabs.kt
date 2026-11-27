@@ -10,9 +10,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -31,28 +35,37 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.example.data.model.BookingCodeEntry
+import com.example.data.model.TipDto
 import com.example.data.model.TipTabId
 import com.example.data.repository.GlobalConfigs
 import com.example.ui.components.BookmakerLogoBadge
 import com.example.ui.theme.BochaGreen
+import com.example.ui.theme.BochaGreenBright
 import com.example.ui.theme.BorderSubtle
 import com.example.ui.theme.EmeraldNeon
 import com.example.ui.theme.LostRed
 import com.example.ui.theme.LostRedSoft
 import com.example.ui.theme.ObsidianElevated
+import com.example.ui.theme.ObsidianSurface
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextSecondary
 import com.example.ui.viewmodel.AdminUiState
@@ -77,6 +90,7 @@ fun AdminManagePane(adminState: AdminUiState, viewModel: BochaViewModel) {
   var bgUrl by remember(adminState.manageMeta, adminState.manageSection) {
     mutableStateOf(adminState.manageMeta?.bgClass.orEmpty())
   }
+  var editingTip by remember { mutableStateOf<TipDto?>(null) }
 
   Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
     AdminSectionCard {
@@ -220,12 +234,295 @@ fun AdminManagePane(adminState: AdminUiState, viewModel: BochaViewModel) {
               ) { Text("Pending", color = TextSecondary, fontSize = 11.sp) }
               Spacer(modifier = Modifier.weight(1f))
               IconButton(
+                onClick = { editingTip = tip },
+                modifier = Modifier
+                  .minimumInteractiveComponentSize()
+                  .testTag("edit_tip_button_$id")
+              ) {
+                Icon(Icons.Default.Edit, contentDescription = "Edit match", tint = EmeraldNeon)
+              }
+              IconButton(
                 onClick = { viewModel.deleteTip(id) },
-                modifier = Modifier.minimumInteractiveComponentSize()
+                modifier = Modifier
+                  .minimumInteractiveComponentSize()
+                  .testTag("delete_tip_button_$id")
               ) {
                 Icon(Icons.Default.Delete, contentDescription = "Delete tip", tint = LostRedSoft)
               }
             }
+          }
+        }
+      }
+    }
+  }
+
+  editingTip?.let { tipToEdit ->
+    val tipId = tipToEdit.id
+    if (tipId != null) {
+      EditTipDialog(
+        tip = tipToEdit,
+        isBusy = adminState.isBusy,
+        onDismiss = { if (!adminState.isBusy) editingTip = null },
+        onSave = { isDivider, dividerText, league, matchTeams, pick, odds, status, multiCodes ->
+          viewModel.updateTip(
+            tipId = tipId,
+            isDivider = isDivider,
+            dividerText = dividerText,
+            league = league,
+            matchTeams = matchTeams,
+            pick = pick,
+            odds = odds,
+            status = status,
+            multiCodes = multiCodes,
+            onSuccess = { editingTip = null }
+          )
+        }
+      )
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun EditTipDialog(
+  tip: TipDto,
+  isBusy: Boolean,
+  onDismiss: () -> Unit,
+  onSave: (
+    isDivider: Boolean,
+    dividerText: String,
+    league: String,
+    matchTeams: String,
+    pick: String,
+    odds: String,
+    status: String,
+    multiCodes: List<BookingCodeEntry>
+  ) -> Unit
+) {
+  var isDivider by remember(tip.id) { mutableStateOf(tip.isDivider == true) }
+  var dividerText by remember(tip.id) { mutableStateOf(tip.dividerText.orEmpty()) }
+  var league by remember(tip.id) { mutableStateOf(tip.leagueTag.orEmpty()) }
+  var matchTeams by remember(tip.id) { mutableStateOf(tip.matchTeams.orEmpty()) }
+  var pick by remember(tip.id) { mutableStateOf(tip.pick.orEmpty()) }
+  var odds by remember(tip.id) { mutableStateOf(tip.odds.orEmpty()) }
+  var status by remember(tip.id) {
+    mutableStateOf(
+      tip.status?.lowercase()?.takeIf { it in listOf("pending", "won", "lost") } ?: "pending"
+    )
+  }
+  var statusExpanded by remember { mutableStateOf(false) }
+  val multiCodes = remember(tip.id) {
+    mutableStateListOf<Pair<String, String>>().apply {
+      tip.bookingCodes.orEmpty().forEach { entry ->
+        add(entry.company.orEmpty() to entry.code.orEmpty())
+      }
+    }
+  }
+
+  Dialog(
+    onDismissRequest = onDismiss,
+    properties = DialogProperties(usePlatformDefaultWidth = false)
+  ) {
+    Surface(
+      shape = RoundedCornerShape(16.dp),
+      color = ObsidianSurface,
+      border = BorderStroke(2.dp, BochaGreenBright),
+      modifier = Modifier
+        .fillMaxWidth(0.92f)
+        .widthIn(max = 560.dp)
+    ) {
+      Column(
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier
+          .padding(16.dp)
+          .verticalScroll(rememberScrollState())
+      ) {
+        Row(
+          horizontalArrangement = Arrangement.SpaceBetween,
+          verticalAlignment = Alignment.CenterVertically,
+          modifier = Modifier.fillMaxWidth()
+        ) {
+          Text(
+            text = if (isDivider) "Edit Divider" else "Edit Match",
+            style = MaterialTheme.typography.titleMedium,
+            color = EmeraldNeon,
+            fontWeight = FontWeight.Bold
+          )
+          Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Divider Row", color = TextSecondary, fontSize = 11.sp)
+            Spacer(modifier = Modifier.width(6.dp))
+            Switch(
+              checked = isDivider,
+              onCheckedChange = { isDivider = it },
+              colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = BochaGreen),
+              modifier = Modifier.testTag("edit_tip_divider_switch")
+            )
+          }
+        }
+
+        if (isDivider) {
+          OutlinedTextField(
+            value = dividerText,
+            onValueChange = { dividerText = it },
+            label = { Text("Divider Label (e.g. TICKET 2)") },
+            singleLine = true,
+            colors = bochaFieldColors(),
+            modifier = Modifier
+              .fillMaxWidth()
+              .testTag("edit_tip_divider_input")
+          )
+        } else {
+          OutlinedTextField(
+            value = league,
+            onValueChange = { league = it },
+            label = { Text("League") },
+            singleLine = true,
+            colors = bochaFieldColors(),
+            modifier = Modifier
+              .fillMaxWidth()
+              .testTag("edit_tip_league_input")
+          )
+          OutlinedTextField(
+            value = matchTeams,
+            onValueChange = { matchTeams = it },
+            label = { Text("Match Teams") },
+            singleLine = true,
+            colors = bochaFieldColors(),
+            modifier = Modifier
+              .fillMaxWidth()
+              .testTag("edit_tip_teams_input")
+          )
+          Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+              value = pick,
+              onValueChange = { pick = it },
+              label = { Text("Pick") },
+              singleLine = true,
+              colors = bochaFieldColors(),
+              modifier = Modifier
+                .weight(1f)
+                .testTag("edit_tip_pick_input")
+            )
+            OutlinedTextField(
+              value = odds,
+              onValueChange = { odds = it },
+              label = { Text("Odds") },
+              singleLine = true,
+              colors = bochaFieldColors(),
+              modifier = Modifier
+                .weight(0.7f)
+                .testTag("edit_tip_odds_input")
+            )
+          }
+          ExposedDropdownMenuBox(
+            expanded = statusExpanded,
+            onExpandedChange = { statusExpanded = !statusExpanded }
+          ) {
+            OutlinedTextField(
+              value = status.replaceFirstChar { it.uppercase() },
+              onValueChange = {},
+              readOnly = true,
+              label = { Text("Status") },
+              trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = statusExpanded) },
+              colors = bochaFieldColors(),
+              modifier = Modifier
+                .fillMaxWidth()
+                .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+                .testTag("edit_tip_status_input")
+            )
+            ExposedDropdownMenu(
+              expanded = statusExpanded,
+              onDismissRequest = { statusExpanded = false }
+            ) {
+              listOf("pending", "won", "lost").forEach { opt ->
+                DropdownMenuItem(
+                  text = { Text(opt.replaceFirstChar { it.uppercase() }) },
+                  onClick = {
+                    status = opt
+                    statusExpanded = false
+                  }
+                )
+              }
+            }
+          }
+
+          Row(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+          ) {
+            Text("Multi-Company Booking Codes", color = TextSecondary, fontSize = 11.sp)
+            OutlinedButton(
+              onClick = { multiCodes.add("" to "") },
+              modifier = Modifier
+                .minimumInteractiveComponentSize()
+                .testTag("edit_tip_add_code_button")
+            ) {
+              Text("+ Add Code", fontSize = 11.sp)
+            }
+          }
+
+          multiCodes.forEachIndexed { idx, pair ->
+            Row(
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+              verticalAlignment = Alignment.CenterVertically
+            ) {
+              OutlinedTextField(
+                value = pair.first,
+                onValueChange = { multiCodes[idx] = it to pair.second },
+                label = { Text("Bookmaker") },
+                singleLine = true,
+                colors = bochaFieldColors(),
+                modifier = Modifier.weight(1f)
+              )
+              OutlinedTextField(
+                value = pair.second,
+                onValueChange = { multiCodes[idx] = pair.first to it },
+                label = { Text("Code") },
+                singleLine = true,
+                colors = bochaFieldColors(),
+                modifier = Modifier.weight(1f)
+              )
+              IconButton(
+                onClick = { multiCodes.removeAt(idx) },
+                modifier = Modifier.minimumInteractiveComponentSize()
+              ) {
+                Icon(Icons.Default.Delete, contentDescription = "Remove booking code", tint = LostRedSoft)
+              }
+            }
+          }
+        }
+
+        Spacer(modifier = Modifier.height(4.dp))
+        Row(
+          horizontalArrangement = Arrangement.End,
+          verticalAlignment = Alignment.CenterVertically,
+          modifier = Modifier.fillMaxWidth()
+        ) {
+          TextButton(
+            onClick = onDismiss,
+            enabled = !isBusy,
+            modifier = Modifier
+              .minimumInteractiveComponentSize()
+              .testTag("edit_tip_cancel_button")
+          ) {
+            Text("Cancel", color = TextSecondary)
+          }
+          Spacer(modifier = Modifier.width(8.dp))
+          Button(
+            onClick = {
+              val entries = multiCodes.map {
+                BookingCodeEntry(company = it.first.trim(), code = it.second.trim())
+              }
+              onSave(isDivider, dividerText, league, matchTeams, pick, odds, status, entries)
+            },
+            enabled = !isBusy,
+            colors = ButtonDefaults.buttonColors(containerColor = BochaGreen, contentColor = Color.White),
+            modifier = Modifier
+              .minimumInteractiveComponentSize()
+              .testTag("edit_tip_save_button")
+          ) {
+            Text(if (isBusy) "Saving..." else "Save Changes", fontWeight = FontWeight.Bold)
           }
         }
       }

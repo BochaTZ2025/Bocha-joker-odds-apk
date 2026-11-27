@@ -15,6 +15,7 @@ import com.example.data.model.TabMetadataDto
 import com.example.data.model.TipDto
 import com.example.data.model.TipInsertPayload
 import com.example.data.model.TipStatusUpdatePayload
+import com.example.data.model.TipUpdatePayload
 import com.example.data.model.UserSuggestion
 import com.example.data.network.SupabaseApi
 import com.example.data.network.SupabaseConfig
@@ -280,6 +281,17 @@ class BochaRepository(
         bearer = bearer,
         idEq = "eq.$tipId",
         payload = TipStatusUpdatePayload(status = status)
+      )
+    }
+    if (!resp.isSuccessful) throw IllegalStateException(parseError(resp))
+  }
+
+  suspend fun updateTip(tipId: Long, payload: TipUpdatePayload) {
+    val resp = executeWithTokenRefresh { bearer ->
+      api.updateTip(
+        bearer = bearer,
+        idEq = "eq.$tipId",
+        payload = payload
       )
     }
     if (!resp.isSuccessful) throw IllegalStateException(parseError(resp))
