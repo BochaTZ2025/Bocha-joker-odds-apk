@@ -1,9 +1,11 @@
 package com.example.data.repository
 
 import com.example.data.local.SessionStore
+import com.example.data.model.AdminNotificationConfig
 import com.example.data.model.AuthSession
 import com.example.data.model.BookmakerLogo
 import com.example.data.model.CommunityConfig
+import com.example.data.model.SectionsConfig
 import com.example.data.model.ShareLinksConfig
 import com.example.data.model.SponsoredBannerConfig
 import com.example.data.model.SupabaseRefreshRequest
@@ -16,7 +18,6 @@ import com.example.data.model.TipDto
 import com.example.data.model.TipInsertPayload
 import com.example.data.model.TipStatusUpdatePayload
 import com.example.data.model.TipUpdatePayload
-import com.example.data.model.UserSuggestion
 import com.example.data.network.SupabaseApi
 import com.example.data.network.SupabaseConfig
 import com.squareup.moshi.Types
@@ -29,7 +30,8 @@ data class GlobalConfigs(
   val bannerConfig: SponsoredBannerConfig = SponsoredBannerConfig(),
   val shareLinks: ShareLinksConfig = ShareLinksConfig(),
   val community: CommunityConfig = CommunityConfig(),
-  val userSuggestions: List<UserSuggestion> = emptyList()
+  val sectionsConfig: SectionsConfig = SectionsConfig(),
+  val adminNotification: AdminNotificationConfig? = null
 )
 
 data class TabContentData(
@@ -45,9 +47,11 @@ sealed interface SignUpOutcome {
 
 data class NewTipsCheckResult(
   val newTips: List<TipDto> = emptyList(),
-  val newSureCodes: List<SureCodeDto> = emptyList()
+  val newSureCodes: List<SureCodeDto> = emptyList(),
+  val adminBroadcast: AdminNotificationConfig? = null
 ) {
-  val hasNewContent: Boolean get() = newTips.isNotEmpty() || newSureCodes.isNotEmpty()
+  val hasNewContent: Boolean
+    get() = newTips.isNotEmpty() || newSureCodes.isNotEmpty() || adminBroadcast != null
 }
 
 class BochaRepository(
@@ -59,12 +63,11 @@ class BochaRepository(
   private val bookmakerListAdapter = moshi.adapter<List<BookmakerLogo>>(
     Types.newParameterizedType(List::class.java, BookmakerLogo::class.java)
   )
-  private val suggestionListAdapter = moshi.adapter<List<UserSuggestion>>(
-    Types.newParameterizedType(List::class.java, UserSuggestion::class.java)
-  )
   private val bannerAdapter = moshi.adapter(SponsoredBannerConfig::class.java)
   private val shareAdapter = moshi.adapter(ShareLinksConfig::class.java)
   private val communityAdapter = moshi.adapter(CommunityConfig::class.java)
+  private val sectionsAdapter = moshi.adapter(SectionsConfig::class.java)
+  private val adminNotificationAdapter = moshi.adapter(AdminNotificationConfig::class.java)
 
   val sessionFlow: Flow<AuthSession?> = sessionStore.sessionFlow
   val promoDismissedFlow: Flow<Boolean> = sessionStore.promoDismissedFlow
@@ -184,7 +187,7 @@ class BochaRepository(
   }
 
   suspend fun fetchGlobalConfigs(): GlobalConfigs {
-    val filter = "in.(sponsored_banner_config,share_links_config,community_config,bookmaker_logos_config,user_suggestions_queue)"
+    val filter = "in.(sponsored_banner_config,share_links_config,community_config,bookmaker_logos_config,custom_sections_config,admin_notification_config)"
     val resp = executeWithTokenRefresh { bearer ->
       api.getTabMetadataIn(bearer = bearer, tabIdFilter = filter)
     }
@@ -211,16 +214,21 @@ class BochaRepository(
       map["community_config"]?.bgClass?.let { communityAdapter.fromJson(it) }
     }.getOrNull() ?: CommunityConfig()
 
-    val suggestions = runCatching {
-      map["user_suggestions_queue"]?.bgClass?.let { suggestionListAdapter.fromJson(it) }
-    }.getOrNull() ?: emptyList()
+    val sections = runCatching {
+      map["custom_sections_config"]?.bgClass?.let { sectionsAdapter.fromJson(it) }
+    }.getOrNull() ?: SectionsConfig()
+
+    val adminNotification = runCatching {
+      map["admin_notification_config"]?.bgClass?.let { adminNotificationAdapter.fromJson(it) }
+    }.getOrNull()?.takeIf { it.id.isNotBlank() && it.title.isNotBlank() }
 
     return GlobalConfigs(
       bookmakerLogos = logos,
       bannerConfig = banner,
       shareLinks = share,
       community = community,
-      userSuggestions = suggestions
+      sectionsConfig = sections,
+      adminNotification = adminNotification
     )
   }
 
@@ -365,14 +373,41 @@ class BochaRepository(
     )
   }
 
-  suspend fun saveUserSuggestions(list: List<UserSuggestion>) {
+  suspend fun saveSectionsConfig(config: SectionsConfig) {
     upsertTabMetadata(
       TabMetadataDto(
-        tabId = "user_suggestions_queue",
-        displayTitle = "User Suggestions Queue",
-        bgClass = suggestionListAdapter.toJson(list)
+        tabId = "custom_sections_config",
+        displayTitle = "Custom Sections Config",
+        bgClass = sectionsAdapter.toJson(config)
       )
     )
+  }
+
+  suspend fun saveAdminNotification(config: AdminNotificationConfig) {
+    upsertTabMetadata(
+      TabMetadataDto(
+        tabId = "admin_notification_config",
+        displayTitle = "Admin Broadcast Notification",
+        bgClass = adminNotificationAdapter.toJson(config)
+      )
+    )
+  }
+
+  suspend fun markBroadcastSeen(id: String) {
+    if (id.isNotBlank()) {
+      sessionStore.setLastSeenBroadcastId(id)
+    }
+  }
+
+  private suspend fun fetchLatestAdminBroadcast(): AdminNotificationConfig? {
+    val resp = executeWithTokenRefresh { bearer ->
+      api.getTabMetadataSingle(bearer = bearer, tabIdEq = "eq.admin_notification_config")
+    }
+    if (!resp.isSuccessful) return null
+    val raw = resp.body()?.firstOrNull()?.bgClass ?: return null
+    return runCatching { adminNotificationAdapter.fromJson(raw) }
+      .getOrNull()
+      ?.takeIf { it.id.isNotBlank() && it.title.isNotBlank() }
   }
 
   suspend fun snapshotLatestTipIds() {
@@ -394,10 +429,16 @@ class BochaRepository(
       prevCodeId
     }
     sessionStore.setLastSeenIds(maxTipId, maxCodeId)
+
+    val currentBroadcast = runCatching { fetchLatestAdminBroadcast() }.getOrNull()
+    if (currentBroadcast != null) {
+      sessionStore.setLastSeenBroadcastId(currentBroadcast.id)
+    }
   }
 
   suspend fun checkForNewAdminTips(): NewTipsCheckResult {
     val (lastTipId, lastCodeId) = sessionStore.getLastSeenIds()
+    val lastBroadcastId = sessionStore.getLastSeenBroadcastId()
     val tipsResp = executeWithTokenRefresh { bearer ->
       api.getLatestTips(bearer = bearer, limit = 5)
     }
@@ -406,23 +447,35 @@ class BochaRepository(
     }
     val latestTips = if (tipsResp.isSuccessful) tipsResp.body().orEmpty() else emptyList()
     val latestCodes = if (codesResp.isSuccessful) codesResp.body().orEmpty() else emptyList()
+    val latestBroadcast = runCatching { fetchLatestAdminBroadcast() }.getOrNull()
 
     val maxTipId = latestTips.mapNotNull { it.id }.maxOrNull() ?: lastTipId
     val maxCodeId = latestCodes.mapNotNull { it.id }.maxOrNull() ?: lastCodeId
 
     // First baseline check: record current IDs without firing a false notification
-    if (lastTipId == 0L && lastCodeId == 0L) {
+    if (lastTipId == 0L && lastCodeId == 0L && lastBroadcastId.isBlank()) {
       sessionStore.setLastSeenIds(maxTipId, maxCodeId)
+      if (latestBroadcast != null) {
+        sessionStore.setLastSeenBroadcastId(latestBroadcast.id)
+      }
       return NewTipsCheckResult()
     }
 
     val newTips = latestTips.filter { (it.id ?: 0L) > lastTipId && it.isDivider != true }
     val newCodes = latestCodes.filter { (it.id ?: 0L) > lastCodeId }
+    val newBroadcast = latestBroadcast?.takeIf { it.id != lastBroadcastId }
 
     if (maxTipId > lastTipId || maxCodeId > lastCodeId) {
       sessionStore.setLastSeenIds(maxOf(lastTipId, maxTipId), maxOf(lastCodeId, maxCodeId))
     }
+    if (newBroadcast != null) {
+      sessionStore.setLastSeenBroadcastId(newBroadcast.id)
+    }
 
-    return NewTipsCheckResult(newTips = newTips, newSureCodes = newCodes)
+    return NewTipsCheckResult(
+      newTips = newTips,
+      newSureCodes = newCodes,
+      adminBroadcast = newBroadcast
+    )
   }
 }

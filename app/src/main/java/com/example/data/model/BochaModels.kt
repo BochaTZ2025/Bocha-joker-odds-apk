@@ -3,19 +3,44 @@ package com.example.data.model
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
-enum class TipTabId(val id: String, val label: String) {
-  FIVE_ODDS("5-odds", "Today's 5 Odds"),
-  SURE_CODES("sure-codes", "Best Sure Codes"),
-  SURE_SINGLE("sure-single", "Today's Sure Single Game"),
-  TEN_ODDS("10-odds", "Today's 10 Odds"),
-  ROLLOVER("rollover", "Today's Rollover Tip");
-
+@JsonClass(generateAdapter = true)
+data class TipTabId(
+  val id: String = "5-odds",
+  val label: String = "Today's 5 Odds",
+  @Json(name = "is_custom") val isCustom: Boolean = false
+) {
   companion object {
-    val editableSections = listOf(FIVE_ODDS, SURE_SINGLE, TEN_ODDS, ROLLOVER)
+    val FIVE_ODDS = TipTabId("5-odds", "Today's 5 Odds", isCustom = false)
+    val SURE_CODES = TipTabId("sure-codes", "Best Sure Codes", isCustom = false)
+    val SURE_SINGLE = TipTabId("sure-single", "Today's Sure Single Game", isCustom = false)
+    val TEN_ODDS = TipTabId("10-odds", "Today's 10 Odds", isCustom = false)
+    val ROLLOVER = TipTabId("rollover", "Today's Rollover Tip", isCustom = false)
 
-    fun fromId(id: String): TipTabId = entries.find { it.id == id } ?: FIVE_ODDS
+    val entries: List<TipTabId> = listOf(FIVE_ODDS, SURE_CODES, SURE_SINGLE, TEN_ODDS, ROLLOVER)
+    val editableSections: List<TipTabId> = listOf(FIVE_ODDS, SURE_SINGLE, TEN_ODDS, ROLLOVER)
+    val builtInIds: Set<String> = entries.map { it.id }.toSet()
+
+    fun isBuiltIn(id: String): Boolean = id in builtInIds
+
+    fun fromId(id: String, availableSections: List<TipTabId> = entries): TipTabId =
+      availableSections.find { it.id == id } ?: entries.find { it.id == id } ?: FIVE_ODDS
   }
 }
+
+@JsonClass(generateAdapter = true)
+data class SectionsConfig(
+  @Json(name = "label_overrides") val labelOverrides: Map<String, String> = emptyMap(),
+  @Json(name = "custom_sections") val customSections: List<TipTabId> = emptyList()
+)
+
+@JsonClass(generateAdapter = true)
+data class AdminNotificationConfig(
+  val id: String = "",
+  val title: String = "",
+  val message: String = "",
+  @Json(name = "target_tab") val targetTab: String = "5-odds",
+  @Json(name = "sent_at") val sentAt: String = ""
+)
 
 @JsonClass(generateAdapter = true)
 data class TabMetadataDto(
@@ -128,19 +153,6 @@ data class CommunityConfig(
   val waGroup1: String = "",
   val waGroup2: String = "",
   val telegram: String = ""
-)
-
-@JsonClass(generateAdapter = true)
-data class UserSuggestion(
-  val id: String = "",
-  @Json(name = "target_tab") val targetTab: String = "5-odds",
-  @Json(name = "league_tag") val leagueTag: String = "Football",
-  @Json(name = "match_teams") val matchTeams: String = "",
-  val pick: String = "",
-  val odds: String = "",
-  val note: String = "",
-  @Json(name = "submitted_by") val submittedBy: String = "",
-  @Json(name = "created_at") val createdAt: String = ""
 )
 
 @JsonClass(generateAdapter = true)

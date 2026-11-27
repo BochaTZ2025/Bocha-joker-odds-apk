@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Settings
@@ -72,13 +71,13 @@ import com.example.ui.theme.WhatsAppGreen
 @Composable
 fun BochaDrawerSheet(
   activeTab: TipTabId,
+  sections: List<TipTabId> = TipTabId.entries,
   community: CommunityConfig,
   currentUserEmail: String?,
   isAdmin: Boolean,
   onSelectTab: (TipTabId) -> Unit,
   onOpenLink: (String) -> Unit,
   onOpenAuth: () -> Unit,
-  onOpenSuggest: () -> Unit,
   onOpenAdmin: () -> Unit,
   onOpenSettings: () -> Unit,
   onSignOut: () -> Unit,
@@ -141,8 +140,8 @@ fun BochaDrawerSheet(
         verticalArrangement = Arrangement.spacedBy(6.dp)
       ) {
         DrawerSectionLabel("VIP Ticket Menu")
-        TipTabId.entries.forEach { tab ->
-          val selected = tab == activeTab
+        sections.forEach { tab ->
+          val selected = tab.id == activeTab.id
           NavigationDrawerItem(
             selected = selected,
             onClick = {
@@ -231,17 +230,6 @@ fun BochaDrawerSheet(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-          )
-
-          DrawerActionRow(
-            label = "Suggest Match to Add",
-            icon = Icons.Default.Lightbulb,
-            tint = EmeraldNeon,
-            testTag = "drawer_suggest_button",
-            onClick = {
-              onClose()
-              onOpenSuggest()
-            }
           )
 
           if (isAdmin) {

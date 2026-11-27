@@ -22,19 +22,13 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -56,7 +50,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.R
-import com.example.data.model.TipTabId
 import com.example.ui.theme.BochaGreen
 import com.example.ui.theme.BochaGreenBright
 import com.example.ui.theme.BorderEmerald
@@ -300,198 +293,6 @@ fun AuthDialog(
               text = if (isReg) "Create Account" else "Sign In",
               fontWeight = FontWeight.ExtraBold
             )
-          }
-        }
-      }
-    }
-  }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun SuggestMatchDialog(
-  isBusy: Boolean,
-  errorMessage: String?,
-  successMessage: String?,
-  onSubmit: (TipTabId, String, String, String, String, String) -> Unit,
-  onDismiss: () -> Unit
-) {
-  var selectedSection by remember { mutableStateOf(TipTabId.FIVE_ODDS) }
-  var dropdownExpanded by remember { mutableStateOf(false) }
-  var league by remember { mutableStateOf("") }
-  var matchTeams by remember { mutableStateOf("") }
-  var pick by remember { mutableStateOf("") }
-  var odds by remember { mutableStateOf("") }
-  var note by remember { mutableStateOf("") }
-
-  Dialog(
-    onDismissRequest = onDismiss,
-    properties = DialogProperties(usePlatformDefaultWidth = false)
-  ) {
-    Surface(
-      shape = RoundedCornerShape(16.dp),
-      color = ObsidianSurface,
-      border = BorderStroke(2.dp, BochaGreenBright),
-      modifier = Modifier
-        .fillMaxWidth(0.92f)
-        .padding(vertical = 16.dp)
-    ) {
-      Column(
-        modifier = Modifier
-          .verticalScroll(rememberScrollState())
-          .padding(18.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-      ) {
-        Box(modifier = Modifier.fillMaxWidth()) {
-          Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier
-              .fillMaxWidth()
-              .padding(horizontal = 36.dp)
-          ) {
-            Text(
-              text = "Suggest a Match to Add",
-              style = MaterialTheme.typography.titleLarge,
-              color = EmeraldNeon
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-              text = "Send a match tip suggestion for the admin to review and publish.",
-              style = MaterialTheme.typography.bodySmall,
-              color = TextMuted,
-              textAlign = TextAlign.Center
-            )
-          }
-          IconButton(
-            onClick = onDismiss,
-            modifier = Modifier
-              .align(Alignment.TopEnd)
-              .minimumInteractiveComponentSize()
-          ) {
-            Icon(
-              Icons.Default.Close,
-              contentDescription = stringResource(R.string.cd_close_dialog),
-              tint = TextSecondary
-            )
-          }
-        }
-
-        ExposedDropdownMenuBox(
-          expanded = dropdownExpanded,
-          onExpandedChange = { dropdownExpanded = !dropdownExpanded }
-        ) {
-          OutlinedTextField(
-            value = selectedSection.label,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text("Target Section") },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded) },
-            colors = bochaFieldColors(),
-            modifier = Modifier
-              .fillMaxWidth()
-              .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-          )
-          ExposedDropdownMenu(
-            expanded = dropdownExpanded,
-            onDismissRequest = { dropdownExpanded = false }
-          ) {
-            TipTabId.editableSections.forEach { tab ->
-              DropdownMenuItem(
-                text = { Text(tab.label) },
-                onClick = {
-                  selectedSection = tab
-                  dropdownExpanded = false
-                }
-              )
-            }
-          }
-        }
-
-        OutlinedTextField(
-          value = league,
-          onValueChange = { league = it },
-          label = { Text("League (e.g. Premier League)") },
-          singleLine = true,
-          colors = bochaFieldColors(),
-          modifier = Modifier.fillMaxWidth()
-        )
-        OutlinedTextField(
-          value = matchTeams,
-          onValueChange = { matchTeams = it },
-          label = { Text("Match Teams (e.g. Arsenal vs Chelsea)") },
-          singleLine = true,
-          colors = bochaFieldColors(),
-          modifier = Modifier
-            .fillMaxWidth()
-            .testTag("suggest_match_input")
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          OutlinedTextField(
-            value = pick,
-            onValueChange = { pick = it },
-            label = { Text("Pick (e.g. Over 1.5)") },
-            singleLine = true,
-            colors = bochaFieldColors(),
-            modifier = Modifier
-              .weight(1f)
-              .testTag("suggest_pick_input")
-          )
-          OutlinedTextField(
-            value = odds,
-            onValueChange = { odds = it },
-            label = { Text("Odds (e.g. 1.45)") },
-            singleLine = true,
-            colors = bochaFieldColors(),
-            modifier = Modifier.weight(0.8f)
-          )
-        }
-        OutlinedTextField(
-          value = note,
-          onValueChange = { note = it },
-          label = { Text("Reason / Note (Optional)") },
-          singleLine = true,
-          colors = bochaFieldColors(),
-          modifier = Modifier.fillMaxWidth()
-        )
-
-        if (!errorMessage.isNullOrBlank()) {
-          Text(errorMessage, color = LostRedSoft, fontSize = 12.sp)
-        }
-        if (!successMessage.isNullOrBlank()) {
-          Text(successMessage, color = EmeraldNeon, fontSize = 12.sp)
-        }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          TextButton(
-            onClick = onDismiss,
-            modifier = Modifier.minimumInteractiveComponentSize()
-          ) {
-            Text("Close", color = TextSecondary)
-          }
-          Button(
-            onClick = {
-              onSubmit(selectedSection, league, matchTeams, pick, odds, note)
-              if (matchTeams.isNotBlank() && pick.isNotBlank()) {
-                league = ""
-                matchTeams = ""
-                pick = ""
-                odds = ""
-                note = ""
-              }
-            },
-            enabled = !isBusy,
-            shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = BochaGreen, contentColor = Color.White),
-            modifier = Modifier
-              .weight(1f)
-              .height(48.dp)
-              .testTag("suggest_submit_button")
-          ) {
-            if (isBusy) {
-              CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
-            } else {
-              Text("Submit Suggestion", fontWeight = FontWeight.ExtraBold)
-            }
           }
         }
       }

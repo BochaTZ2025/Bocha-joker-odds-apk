@@ -7,10 +7,12 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.ai.SlipAnalyzerService
 import com.example.data.local.SessionStore
+import com.example.data.model.AdminNotificationConfig
 import com.example.data.model.BookingCodeEntry
 import com.example.data.model.BookmakerLogo
 import com.example.data.model.CommunityConfig
 import com.example.data.model.ExtractedMatchDraft
+import com.example.data.model.SectionsConfig
 import com.example.data.model.ShareLinksConfig
 import com.example.data.model.SponsoredBannerConfig
 import com.example.data.model.SureCodeInsertPayload
@@ -18,7 +20,6 @@ import com.example.data.model.TabMetadataDto
 import com.example.data.model.TipInsertPayload
 import com.example.data.model.TipTabId
 import com.example.data.model.TipUpdatePayload
-import com.example.data.model.UserSuggestion
 import com.example.data.model.isSafeHttpUrl
 import com.example.data.network.SupabaseApi
 import com.example.data.network.SupabaseConfig
@@ -104,7 +105,17 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
   private suspend fun refreshGlobalConfigsQuietly() {
     try {
       val configs = repository.fetchGlobalConfigs()
-      _uiState.update { it.copy(globalConfigs = configs) }
+      _uiState.update { state ->
+        val updated = state.copy(globalConfigs = configs)
+        val sections = updated.allSections
+        updated.copy(
+          activeTab = TipTabId.fromId(state.activeTab.id, sections),
+          adminState = state.adminState.copy(
+            targetAddSection = TipTabId.fromId(state.adminState.targetAddSection.id, updated.editableSections),
+            manageSection = TipTabId.fromId(state.adminState.manageSection.id, updated.editableSections)
+          )
+        )
+      }
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
@@ -117,6 +128,11 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
     viewModelScope.launch {
       loadTabData(tab)
     }
+  }
+
+  fun selectTabById(tabId: String) {
+    val resolved = _uiState.value.resolveSection(tabId)
+    selectTab(resolved)
   }
 
   fun refreshCurrentTab() {
@@ -325,72 +341,6 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
     }
   }
 
-  // Member Suggestions
-  fun openSuggestModal() {
-    if (_uiState.value.currentUserEmail == null) {
-      openAuthModal(AuthMode.REGISTER)
-      return
-    }
-    _uiState.update {
-      it.copy(suggestModalOpen = true, suggestError = null, suggestSuccess = null)
-    }
-  }
-
-  fun closeSuggestModal() {
-    _uiState.update { it.copy(suggestModalOpen = false) }
-  }
-
-  fun submitSuggestion(
-    targetTab: TipTabId,
-    league: String,
-    matchTeams: String,
-    pick: String,
-    odds: String,
-    note: String
-  ) {
-    val email = _uiState.value.currentUserEmail
-    if (email.isNullOrBlank()) {
-      openAuthModal(AuthMode.REGISTER)
-      return
-    }
-    if (matchTeams.isBlank() || pick.isBlank()) {
-      _uiState.update { it.copy(suggestError = "Match teams and pick are required.") }
-      return
-    }
-
-    viewModelScope.launch {
-      _uiState.update { it.copy(suggestBusy = true, suggestError = null, suggestSuccess = null) }
-      try {
-        val entry = UserSuggestion(
-          id = System.currentTimeMillis().toString(),
-          targetTab = targetTab.id,
-          leagueTag = league.trim().ifBlank { "Football" },
-          matchTeams = matchTeams.trim(),
-          pick = pick.trim(),
-          odds = odds.trim().ifBlank { "1.50" },
-          note = note.trim(),
-          submittedBy = email,
-          createdAt = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).format(Date())
-        )
-        val updated = (listOf(entry) + _uiState.value.globalConfigs.userSuggestions).take(50)
-        repository.saveUserSuggestions(updated)
-        _uiState.update {
-          it.copy(
-            suggestBusy = false,
-            suggestSuccess = "Suggestion sent to admin queue!",
-            globalConfigs = it.globalConfigs.copy(userSuggestions = updated)
-          )
-        }
-      } catch (e: CancellationException) {
-        throw e
-      } catch (e: Exception) {
-        _uiState.update {
-          it.copy(suggestBusy = false, suggestError = e.localizedMessage ?: "Failed to send suggestion.")
-        }
-      }
-    }
-  }
-
   // Admin Console
   fun openAdminConsole() {
     if (!_uiState.value.isAdmin) return
@@ -472,6 +422,18 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
           slipAiState = SlipAiState.Idle
         )
       )
+    }
+    viewModelScope.launch {
+      val cached = slipAnalyzer.cacheSelectedPhoto(uri)
+      if (cached != null) {
+        _uiState.update { state ->
+          if (state.adminState.selectedSlipUri == uri) {
+            state.copy(adminState = state.adminState.copy(selectedSlipUri = cached))
+          } else {
+            state
+          }
+        }
+      }
     }
   }
 
@@ -678,53 +640,122 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
     }
   }
 
-  fun approveSuggestion(item: UserSuggestion) {
+  // Manage Sections
+  fun createSection(
+    label: String,
+    displayTitle: String,
+    dateBadge: String,
+    totalOdds: String,
+    bookingCode: String,
+    bgUrl: String,
+    onSuccess: () -> Unit
+  ) {
+    val cleanLabel = label.trim()
+    if (cleanLabel.isBlank()) {
+      showToast("Enter a section name.", true)
+      return
+    }
     viewModelScope.launch {
+      _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = true)) }
       try {
-        repository.insertTips(
-          listOf(
-            TipInsertPayload(
-              tabId = item.targetTab,
-              leagueTag = item.leagueTag,
-              matchTeams = item.matchTeams,
-              pick = item.pick,
-              odds = item.odds,
-              status = "pending",
-              isDivider = false
-            )
+        val currentCfg = _uiState.value.globalConfigs.sectionsConfig
+        val existingIds = _uiState.value.allSections.map { it.id }.toSet()
+        val baseSlug = cleanLabel.lowercase()
+          .replace(Regex("[^a-z0-9]+"), "-")
+          .trim('-')
+          .ifBlank { "section" }
+          .take(28)
+        var candidateId = baseSlug
+        var suffix = 2
+        while (candidateId in existingIds || candidateId.endsWith("_config") || candidateId == "user_suggestions_queue") {
+          candidateId = "$baseSlug-$suffix"
+          suffix++
+        }
+
+        val newSection = TipTabId(id = candidateId, label = cleanLabel, isCustom = true)
+        val updatedCfg = currentCfg.copy(
+          customSections = currentCfg.customSections + newSection
+        )
+        repository.saveSectionsConfig(updatedCfg)
+
+        val defaultDate = SimpleDateFormat("dd MMMM yyyy", Locale.UK).format(Date()).uppercase(Locale.UK)
+        repository.upsertTabMetadata(
+          TabMetadataDto(
+            tabId = candidateId,
+            displayTitle = displayTitle.trim().ifBlank { cleanLabel.uppercase() },
+            currentDateBadge = dateBadge.trim().ifBlank { defaultDate },
+            totalOdds = totalOdds.trim(),
+            bookingCode = bookingCode.trim(),
+            bgClass = bgUrl.trim()
           )
         )
-        dismissSuggestion(item.id, showMsg = false)
-        showToast("Published suggested match.")
+
+        _uiState.update {
+          it.copy(
+            globalConfigs = it.globalConfigs.copy(sectionsConfig = updatedCfg),
+            adminState = it.adminState.copy(
+              isBusy = false,
+              manageSection = newSection,
+              targetAddSection = newSection
+            )
+          )
+        }
+        onSuccess()
+        showToast("Section \"$cleanLabel\" added.")
+        selectManageSection(newSection)
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = false)) }
+        showToast(e.localizedMessage ?: "Failed adding section.", true)
+      }
+    }
+  }
+
+  fun deleteCustomSection(sectionId: String) {
+    if (TipTabId.isBuiltIn(sectionId)) {
+      showToast("Built-in sections cannot be deleted.", true)
+      return
+    }
+    viewModelScope.launch {
+      _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = true)) }
+      try {
+        repository.clearTipsInTab(sectionId)
+        val currentCfg = _uiState.value.globalConfigs.sectionsConfig
+        val updatedCfg = currentCfg.copy(
+          customSections = currentCfg.customSections.filterNot { it.id == sectionId },
+          labelOverrides = currentCfg.labelOverrides - sectionId
+        )
+        repository.saveSectionsConfig(updatedCfg)
+        _uiState.update { state ->
+          val nextActive = if (state.activeTab.id == sectionId) TipTabId.FIVE_ODDS else state.activeTab
+          val nextManage = if (state.adminState.manageSection.id == sectionId) TipTabId.FIVE_ODDS else state.adminState.manageSection
+          val nextTarget = if (state.adminState.targetAddSection.id == sectionId) TipTabId.FIVE_ODDS else state.adminState.targetAddSection
+          state.copy(
+            activeTab = nextActive,
+            globalConfigs = state.globalConfigs.copy(sectionsConfig = updatedCfg),
+            adminState = state.adminState.copy(
+              isBusy = false,
+              manageSection = nextManage,
+              targetAddSection = nextTarget
+            )
+          )
+        }
+        showToast("Section deleted.")
+        selectManageSection(_uiState.value.adminState.manageSection)
         loadTabData(_uiState.value.activeTab)
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
-        showToast(e.localizedMessage ?: "Approve failed.", true)
+        _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = false)) }
+        showToast(e.localizedMessage ?: "Failed deleting section.", true)
       }
     }
   }
 
-  fun dismissSuggestion(id: String, showMsg: Boolean = true) {
-    viewModelScope.launch {
-      try {
-        val updated = _uiState.value.globalConfigs.userSuggestions.filterNot { it.id == id }
-        repository.saveUserSuggestions(updated)
-        _uiState.update {
-          it.copy(globalConfigs = it.globalConfigs.copy(userSuggestions = updated))
-        }
-        if (showMsg) showToast("Suggestion dismissed.")
-      } catch (e: CancellationException) {
-        throw e
-      } catch (e: Exception) {
-        showToast(e.localizedMessage ?: "Failed dismissing suggestion.", true)
-      }
-    }
-  }
-
-  // Manage Sections
   fun saveSectionMetadata(
     tabId: TipTabId,
+    sectionLabel: String,
     title: String,
     dateBadge: String,
     totalOdds: String,
@@ -732,7 +763,37 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
     bgUrl: String
   ) {
     viewModelScope.launch {
+      _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = true)) }
       try {
+        val cleanLabel = sectionLabel.trim()
+        var effectiveTab = tabId
+        if (cleanLabel.isNotBlank() && cleanLabel != tabId.label) {
+          val currentCfg = _uiState.value.globalConfigs.sectionsConfig
+          val updatedCfg = if (TipTabId.isBuiltIn(tabId.id)) {
+            currentCfg.copy(
+              labelOverrides = currentCfg.labelOverrides + (tabId.id to cleanLabel)
+            )
+          } else {
+            currentCfg.copy(
+              customSections = currentCfg.customSections.map {
+                if (it.id == tabId.id) it.copy(label = cleanLabel) else it
+              }
+            )
+          }
+          repository.saveSectionsConfig(updatedCfg)
+          effectiveTab = tabId.copy(label = cleanLabel)
+          _uiState.update { state ->
+            state.copy(
+              globalConfigs = state.globalConfigs.copy(sectionsConfig = updatedCfg),
+              activeTab = if (state.activeTab.id == tabId.id) effectiveTab else state.activeTab,
+              adminState = state.adminState.copy(
+                manageSection = if (state.adminState.manageSection.id == tabId.id) effectiveTab else state.adminState.manageSection,
+                targetAddSection = if (state.adminState.targetAddSection.id == tabId.id) effectiveTab else state.adminState.targetAddSection
+              )
+            )
+          }
+        }
+
         repository.upsertTabMetadata(
           TabMetadataDto(
             tabId = tabId.id,
@@ -743,12 +804,14 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
             bgClass = bgUrl.trim()
           )
         )
-        showToast("Section details saved.")
+        _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = false)) }
+        showToast("Section updated.")
         refreshAdminPanels()
         loadTabData(_uiState.value.activeTab)
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
+        _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = false)) }
         showToast(e.localizedMessage ?: "Save failed.", true)
       }
     }
@@ -1075,6 +1138,57 @@ class BochaViewModel(application: Application) : AndroidViewModel(application) {
         throw e
       } catch (e: Exception) {
         showToast(e.localizedMessage ?: "Community links save failed.", true)
+      }
+    }
+  }
+
+  // Admin Broadcast Notification
+  fun sendAdminNotification(
+    title: String,
+    message: String,
+    targetSection: TipTabId,
+    onSuccess: () -> Unit
+  ) {
+    val cleanTitle = title.trim()
+    val cleanMessage = message.trim()
+    if (cleanTitle.isBlank()) {
+      showToast("Enter a notification title.", true)
+      return
+    }
+    if (cleanMessage.isBlank()) {
+      showToast("Enter a notification message.", true)
+      return
+    }
+    viewModelScope.launch {
+      _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = true)) }
+      try {
+        val nowIso = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.US).format(Date())
+        val cfg = AdminNotificationConfig(
+          id = UUID.randomUUID().toString(),
+          title = cleanTitle,
+          message = cleanMessage,
+          targetTab = targetSection.id,
+          sentAt = nowIso
+        )
+        repository.saveAdminNotification(cfg)
+        repository.markBroadcastSeen(cfg.id)
+        _uiState.update {
+          it.copy(
+            globalConfigs = it.globalConfigs.copy(adminNotification = cfg),
+            adminState = it.adminState.copy(isBusy = false)
+          )
+        }
+        val appContext = getApplication<Application>().applicationContext
+        if (TipNotificationHelper.hasNotificationPermission(appContext)) {
+          TipNotificationHelper.showAdminBroadcastNotification(appContext, cfg)
+        }
+        onSuccess()
+        showToast("Notification sent to all subscribed users!")
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        _uiState.update { it.copy(adminState = it.adminState.copy(isBusy = false)) }
+        showToast(e.localizedMessage ?: "Failed sending notification.", true)
       }
     }
   }

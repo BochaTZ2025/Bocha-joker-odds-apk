@@ -170,11 +170,12 @@ fun AdminConsoleSheet(
           when (uiState.adminState.activeAdminTab) {
             AdminTab.ADD -> AdminAddPane(
               adminState = uiState.adminState,
-              suggestions = uiState.globalConfigs.userSuggestions,
+              editableSections = uiState.editableSections,
               viewModel = viewModel
             )
             AdminTab.MANAGE -> AdminManagePane(
               adminState = uiState.adminState,
+              editableSections = uiState.editableSections,
               viewModel = viewModel
             )
             AdminTab.CODES -> AdminSureCodesPane(
@@ -184,6 +185,12 @@ fun AdminConsoleSheet(
             )
             AdminTab.LOGOS -> AdminBookmakerLogosPane(
               configs = uiState.globalConfigs,
+              viewModel = viewModel
+            )
+            AdminTab.NOTIFY -> AdminNotificationsPane(
+              adminState = uiState.adminState,
+              lastNotification = uiState.globalConfigs.adminNotification,
+              allSections = uiState.allSections,
               viewModel = viewModel
             )
             AdminTab.SETTINGS -> AdminBannersAndLinksPane(

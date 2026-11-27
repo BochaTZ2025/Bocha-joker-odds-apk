@@ -16,6 +16,7 @@ enum class AdminTab(val label: String) {
   MANAGE("Manage Sections"),
   CODES("Sure Codes"),
   LOGOS("Bookmaker Logos"),
+  NOTIFY("Send Alert"),
   SETTINGS("Banners & Links")
 }
 
@@ -68,13 +69,27 @@ data class BochaUiState(
   val authBusy: Boolean = false,
   val authError: String? = null,
   val authInfo: String? = null,
-  val suggestModalOpen: Boolean = false,
-  val suggestBusy: Boolean = false,
-  val suggestError: String? = null,
-  val suggestSuccess: String? = null,
   val adminOpen: Boolean = false,
   val adminState: AdminUiState = AdminUiState()
 ) {
+  val allSections: List<TipTabId>
+    get() {
+      val overrides = globalConfigs.sectionsConfig.labelOverrides
+      val builtIn = TipTabId.entries.map { base ->
+        val customLabel = overrides[base.id]?.takeIf { it.isNotBlank() }
+        if (customLabel != null) base.copy(label = customLabel) else base
+      }
+      val custom = globalConfigs.sectionsConfig.customSections
+        .filter { c -> builtIn.none { it.id == c.id } }
+        .map { it.copy(isCustom = true) }
+      return builtIn + custom
+    }
+
+  val editableSections: List<TipTabId>
+    get() = allSections.filter { it.id != TipTabId.SURE_CODES.id }
+
+  fun resolveSection(id: String): TipTabId = TipTabId.fromId(id, allSections)
+
   fun resolveBookmaker(name: String?): BookmakerLogo? {
     if (name.isNullOrBlank()) return null
     val lower = name.trim().lowercase()

@@ -24,6 +24,7 @@ class SessionStore(private val context: Context) {
     val NOTIFICATIONS_ENABLED = booleanPreferencesKey("tip_notifications_enabled")
     val LAST_SEEN_TIP_ID = longPreferencesKey("last_seen_tip_id")
     val LAST_SEEN_SURE_CODE_ID = longPreferencesKey("last_seen_sure_code_id")
+    val LAST_SEEN_BROADCAST_ID = stringPreferencesKey("last_seen_broadcast_id")
   }
 
   val sessionFlow: Flow<AuthSession?> = context.dataStore.data.map { prefs ->
@@ -58,6 +59,17 @@ class SessionStore(private val context: Context) {
     context.dataStore.edit { prefs ->
       prefs[Keys.LAST_SEEN_TIP_ID] = tipId
       prefs[Keys.LAST_SEEN_SURE_CODE_ID] = sureCodeId
+    }
+  }
+
+  suspend fun getLastSeenBroadcastId(): String {
+    val prefs = context.dataStore.data.first()
+    return prefs[Keys.LAST_SEEN_BROADCAST_ID].orEmpty()
+  }
+
+  suspend fun setLastSeenBroadcastId(id: String) {
+    context.dataStore.edit { prefs ->
+      prefs[Keys.LAST_SEEN_BROADCAST_ID] = id
     }
   }
 

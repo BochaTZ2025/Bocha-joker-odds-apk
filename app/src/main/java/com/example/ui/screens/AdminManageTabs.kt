@@ -1,22 +1,31 @@
 package com.example.ui.screens
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -46,6 +55,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -53,13 +63,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.data.model.AdminNotificationConfig
 import com.example.data.model.BookingCodeEntry
 import com.example.data.model.TipDto
 import com.example.data.model.TipTabId
 import com.example.data.repository.GlobalConfigs
+import com.example.notifications.TipNotificationHelper
 import com.example.ui.components.BookmakerLogoBadge
 import com.example.ui.theme.BochaGreen
 import com.example.ui.theme.BochaGreenBright
+import com.example.ui.theme.BorderEmerald
 import com.example.ui.theme.BorderSubtle
 import com.example.ui.theme.EmeraldNeon
 import com.example.ui.theme.LostRed
@@ -73,8 +86,16 @@ import com.example.ui.viewmodel.BochaViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AdminManagePane(adminState: AdminUiState, viewModel: BochaViewModel) {
+fun AdminManagePane(
+  adminState: AdminUiState,
+  editableSections: List<TipTabId> = TipTabId.editableSections,
+  viewModel: BochaViewModel
+) {
   var sectionExpanded by remember { mutableStateOf(false) }
+  var showCreateSectionDialog by remember { mutableStateOf(false) }
+  var sectionLabel by remember(adminState.manageSection) {
+    mutableStateOf(adminState.manageSection.label)
+  }
   var title by remember(adminState.manageMeta, adminState.manageSection) {
     mutableStateOf(adminState.manageMeta?.displayTitle.orEmpty())
   }
@@ -94,36 +115,67 @@ fun AdminManagePane(adminState: AdminUiState, viewModel: BochaViewModel) {
 
   Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
     AdminSectionCard {
-      ExposedDropdownMenuBox(
-        expanded = sectionExpanded,
-        onExpandedChange = { sectionExpanded = !sectionExpanded }
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth()
       ) {
-        OutlinedTextField(
-          value = "${adminState.manageSection.label} (${adminState.manageSection.id})",
-          onValueChange = {},
-          readOnly = true,
-          label = { Text("Select Section") },
-          trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = sectionExpanded) },
-          colors = bochaFieldColors(),
-          modifier = Modifier
-            .fillMaxWidth()
-            .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-        )
-        ExposedDropdownMenu(
+        ExposedDropdownMenuBox(
           expanded = sectionExpanded,
-          onDismissRequest = { sectionExpanded = false }
+          onExpandedChange = { sectionExpanded = !sectionExpanded },
+          modifier = Modifier.weight(1f)
         ) {
-          TipTabId.editableSections.forEach { tab ->
-            DropdownMenuItem(
-              text = { Text("${tab.label} (${tab.id})") },
-              onClick = {
-                sectionExpanded = false
-                viewModel.selectManageSection(tab)
-              }
-            )
+          OutlinedTextField(
+            value = "${adminState.manageSection.label} (${adminState.manageSection.id})",
+            onValueChange = {},
+            readOnly = true,
+            label = { Text("Select Section") },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = sectionExpanded) },
+            colors = bochaFieldColors(),
+            modifier = Modifier
+              .fillMaxWidth()
+              .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+          )
+          ExposedDropdownMenu(
+            expanded = sectionExpanded,
+            onDismissRequest = { sectionExpanded = false }
+          ) {
+            editableSections.forEach { tab ->
+              DropdownMenuItem(
+                text = { Text("${tab.label} (${tab.id})") },
+                onClick = {
+                  sectionExpanded = false
+                  viewModel.selectManageSection(tab)
+                }
+              )
+            }
           }
         }
+
+        OutlinedButton(
+          onClick = { showCreateSectionDialog = true },
+          border = BorderStroke(1.dp, BorderEmerald),
+          contentPadding = PaddingValues(horizontal = 10.dp, vertical = 12.dp),
+          modifier = Modifier
+            .minimumInteractiveComponentSize()
+            .testTag("admin_new_section_button")
+        ) {
+          Icon(Icons.Default.Add, contentDescription = null, tint = EmeraldNeon, modifier = Modifier.size(16.dp))
+          Spacer(modifier = Modifier.width(4.dp))
+          Text("New", color = EmeraldNeon, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+        }
       }
+
+      OutlinedTextField(
+        value = sectionLabel,
+        onValueChange = { sectionLabel = it },
+        label = { Text("Section Tab Name (Menu & Tabs)") },
+        singleLine = true,
+        colors = bochaFieldColors(),
+        modifier = Modifier
+          .fillMaxWidth()
+          .testTag("admin_section_label_input")
+      )
 
       Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
@@ -174,24 +226,45 @@ fun AdminManagePane(adminState: AdminUiState, viewModel: BochaViewModel) {
         Button(
           onClick = {
             viewModel.saveSectionMetadata(
-              adminState.manageSection,
-              title,
-              dateBadge,
-              totalOdds,
-              bookingCode,
-              bgUrl
+              tabId = adminState.manageSection,
+              sectionLabel = sectionLabel,
+              title = title,
+              dateBadge = dateBadge,
+              totalOdds = totalOdds,
+              bookingCode = bookingCode,
+              bgUrl = bgUrl
             )
           },
+          enabled = !adminState.isBusy,
           colors = ButtonDefaults.buttonColors(containerColor = BochaGreen, contentColor = Color.White),
-          modifier = Modifier.weight(1f)
+          modifier = Modifier
+            .weight(1f)
+            .testTag("admin_save_section_button")
         ) {
-          Text("Save Details", fontWeight = FontWeight.Bold)
+          Text("Save Section", fontWeight = FontWeight.Bold)
         }
         OutlinedButton(
           onClick = { viewModel.clearSectionMatches(adminState.manageSection) },
+          enabled = !adminState.isBusy,
           border = BorderStroke(1.dp, LostRed.copy(alpha = 0.5f))
         ) {
           Text("Clear Matches", color = LostRedSoft, fontWeight = FontWeight.Bold)
+        }
+      }
+
+      if (!TipTabId.isBuiltIn(adminState.manageSection.id)) {
+        OutlinedButton(
+          onClick = { viewModel.deleteCustomSection(adminState.manageSection.id) },
+          enabled = !adminState.isBusy,
+          border = BorderStroke(1.dp, LostRed.copy(alpha = 0.65f)),
+          modifier = Modifier
+            .fillMaxWidth()
+            .minimumInteractiveComponentSize()
+            .testTag("admin_delete_section_button")
+        ) {
+          Icon(Icons.Default.Delete, contentDescription = null, tint = LostRedSoft, modifier = Modifier.size(16.dp))
+          Spacer(modifier = Modifier.width(6.dp))
+          Text("Delete Custom Section", color = LostRedSoft, fontWeight = FontWeight.Bold, fontSize = 12.sp)
         }
       }
     }
@@ -278,6 +351,149 @@ fun AdminManagePane(adminState: AdminUiState, viewModel: BochaViewModel) {
           )
         }
       )
+    }
+  }
+
+  if (showCreateSectionDialog) {
+    CreateSectionDialog(
+      isBusy = adminState.isBusy,
+      onDismiss = { if (!adminState.isBusy) showCreateSectionDialog = false },
+      onCreate = { label, dTitle, dBadge, tOdds, bCode, bUrl ->
+        viewModel.createSection(
+          label = label,
+          displayTitle = dTitle,
+          dateBadge = dBadge,
+          totalOdds = tOdds,
+          bookingCode = bCode,
+          bgUrl = bUrl,
+          onSuccess = { showCreateSectionDialog = false }
+        )
+      }
+    )
+  }
+}
+
+@Composable
+private fun CreateSectionDialog(
+  isBusy: Boolean,
+  onDismiss: () -> Unit,
+  onCreate: (
+    label: String,
+    displayTitle: String,
+    dateBadge: String,
+    totalOdds: String,
+    bookingCode: String,
+    bgUrl: String
+  ) -> Unit
+) {
+  var label by remember { mutableStateOf("") }
+  var displayTitle by remember { mutableStateOf("") }
+  var dateBadge by remember { mutableStateOf("") }
+  var totalOdds by remember { mutableStateOf("") }
+  var bookingCode by remember { mutableStateOf("") }
+  var bgUrl by remember { mutableStateOf("") }
+
+  Dialog(
+    onDismissRequest = onDismiss,
+    properties = DialogProperties(usePlatformDefaultWidth = false)
+  ) {
+    Surface(
+      shape = RoundedCornerShape(16.dp),
+      color = ObsidianSurface,
+      border = BorderStroke(2.dp, BochaGreenBright),
+      modifier = Modifier
+        .fillMaxWidth(0.92f)
+        .widthIn(max = 540.dp)
+    ) {
+      Column(
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier
+          .padding(16.dp)
+          .verticalScroll(rememberScrollState())
+      ) {
+        Text(
+          text = "Create New Section",
+          style = MaterialTheme.typography.titleMedium,
+          color = EmeraldNeon,
+          fontWeight = FontWeight.Bold
+        )
+        OutlinedTextField(
+          value = label,
+          onValueChange = { label = it },
+          label = { Text("Section Name (e.g. Weekend VIP)") },
+          singleLine = true,
+          colors = bochaFieldColors(),
+          modifier = Modifier
+            .fillMaxWidth()
+            .testTag("create_section_label_input")
+        )
+        OutlinedTextField(
+          value = displayTitle,
+          onValueChange = { displayTitle = it },
+          label = { Text("Card Display Title (Optional)") },
+          singleLine = true,
+          colors = bochaFieldColors(),
+          modifier = Modifier.fillMaxWidth()
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          OutlinedTextField(
+            value = dateBadge,
+            onValueChange = { dateBadge = it },
+            label = { Text("Date Badge (Optional)") },
+            singleLine = true,
+            colors = bochaFieldColors(),
+            modifier = Modifier.weight(1f)
+          )
+          OutlinedTextField(
+            value = totalOdds,
+            onValueChange = { totalOdds = it },
+            label = { Text("Total Odds (Optional)") },
+            singleLine = true,
+            colors = bochaFieldColors(),
+            modifier = Modifier.weight(1f)
+          )
+        }
+        OutlinedTextField(
+          value = bookingCode,
+          onValueChange = { bookingCode = it },
+          label = { Text("Booking Code (Optional)") },
+          singleLine = true,
+          colors = bochaFieldColors(),
+          modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+          value = bgUrl,
+          onValueChange = { bgUrl = it },
+          label = { Text("Background Image URL (Optional)") },
+          singleLine = true,
+          colors = bochaFieldColors(),
+          modifier = Modifier.fillMaxWidth()
+        )
+        Row(
+          horizontalArrangement = Arrangement.End,
+          verticalAlignment = Alignment.CenterVertically,
+          modifier = Modifier.fillMaxWidth()
+        ) {
+          TextButton(
+            onClick = onDismiss,
+            enabled = !isBusy,
+            modifier = Modifier.minimumInteractiveComponentSize()
+          ) {
+            Text("Cancel", color = TextSecondary)
+          }
+          Spacer(modifier = Modifier.width(8.dp))
+          Button(
+            onClick = { onCreate(label, displayTitle, dateBadge, totalOdds, bookingCode, bgUrl) },
+            enabled = !isBusy,
+            colors = ButtonDefaults.buttonColors(containerColor = BochaGreen, contentColor = Color.White),
+            modifier = Modifier
+              .minimumInteractiveComponentSize()
+              .testTag("create_section_confirm_button")
+          ) {
+            Text(if (isBusy) "Creating..." else "Create Section", fontWeight = FontWeight.Bold)
+          }
+        }
+      }
     }
   }
 }
@@ -918,6 +1134,173 @@ fun AdminBannersAndLinksPane(configs: GlobalConfigs, viewModel: BochaViewModel) 
         colors = ButtonDefaults.buttonColors(containerColor = BochaGreen, contentColor = Color.White),
         modifier = Modifier.fillMaxWidth()
       ) { Text("Save Community Links", fontWeight = FontWeight.Bold) }
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+fun AdminNotificationsPane(
+  adminState: AdminUiState,
+  lastNotification: AdminNotificationConfig?,
+  allSections: List<TipTabId> = TipTabId.entries,
+  viewModel: BochaViewModel
+) {
+  val context = LocalContext.current
+  var hasPermission by remember {
+    mutableStateOf(TipNotificationHelper.hasNotificationPermission(context))
+  }
+  val permissionLauncher = rememberLauncherForActivityResult(
+    contract = ActivityResultContracts.RequestPermission()
+  ) { granted ->
+    hasPermission = granted
+  }
+
+  var title by remember { mutableStateOf("") }
+  var message by remember { mutableStateOf("") }
+  var targetSection by remember(allSections) {
+    mutableStateOf(allSections.firstOrNull() ?: TipTabId.FIVE_ODDS)
+  }
+  var targetExpanded by remember { mutableStateOf(false) }
+
+  Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    AdminSectionCard {
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
+        Icon(Icons.Default.NotificationsActive, contentDescription = null, tint = EmeraldNeon)
+        Text("Send Notification to Users", style = MaterialTheme.typography.titleSmall, color = EmeraldNeon)
+      }
+      Text(
+        text = "Broadcast an alert to all users who have notifications enabled. Tapping the alert opens the selected section.",
+        color = TextMuted,
+        fontSize = 11.sp
+      )
+
+      FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+      ) {
+        listOf(
+          "VIP 5 Odds Ready!" to "Today's 5 Odds ticket has just been posted. Check it now before kickoff!",
+          "Sure Codes Updated" to "Fresh booking codes are live in Best Sure Codes. Copy yours now!",
+          "Rollover Alert" to "Today's Rollover Tip is now live. Good luck!"
+        ).forEach { (presetTitle, presetMsg) ->
+          OutlinedButton(
+            onClick = {
+              title = presetTitle
+              message = presetMsg
+            },
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+            border = BorderStroke(1.dp, BorderEmerald),
+            modifier = Modifier.minimumInteractiveComponentSize()
+          ) {
+            Text(presetTitle, fontSize = 11.sp, color = EmeraldNeon)
+          }
+        }
+      }
+
+      OutlinedTextField(
+        value = title,
+        onValueChange = { title = it },
+        label = { Text("Notification Title") },
+        singleLine = true,
+        colors = bochaFieldColors(),
+        modifier = Modifier
+          .fillMaxWidth()
+          .testTag("admin_notify_title_input")
+      )
+
+      OutlinedTextField(
+        value = message,
+        onValueChange = { message = it },
+        label = { Text("Notification Message") },
+        minLines = 2,
+        maxLines = 4,
+        colors = bochaFieldColors(),
+        modifier = Modifier
+          .fillMaxWidth()
+          .testTag("admin_notify_message_input")
+      )
+
+      ExposedDropdownMenuBox(
+        expanded = targetExpanded,
+        onExpandedChange = { targetExpanded = !targetExpanded }
+      ) {
+        OutlinedTextField(
+          value = "${targetSection.label} (${targetSection.id})",
+          onValueChange = {},
+          readOnly = true,
+          label = { Text("Open Section When Tapped") },
+          trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = targetExpanded) },
+          colors = bochaFieldColors(),
+          modifier = Modifier
+            .fillMaxWidth()
+            .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+        )
+        ExposedDropdownMenu(
+          expanded = targetExpanded,
+          onDismissRequest = { targetExpanded = false }
+        ) {
+          allSections.forEach { tab ->
+            DropdownMenuItem(
+              text = { Text("${tab.label} (${tab.id})") },
+              onClick = {
+                targetSection = tab
+                targetExpanded = false
+              }
+            )
+          }
+        }
+      }
+
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasPermission) {
+        OutlinedButton(
+          onClick = { permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
+          border = BorderStroke(1.dp, BorderEmerald),
+          modifier = Modifier.fillMaxWidth()
+        ) {
+          Text("Allow Device Notification Preview", color = EmeraldNeon, fontSize = 12.sp)
+        }
+      }
+
+      Button(
+        onClick = {
+          viewModel.sendAdminNotification(title, message, targetSection) {
+            title = ""
+            message = ""
+          }
+        },
+        enabled = !adminState.isBusy,
+        colors = ButtonDefaults.buttonColors(containerColor = BochaGreen, contentColor = Color.White),
+        modifier = Modifier
+          .fillMaxWidth()
+          .height(48.dp)
+          .testTag("admin_send_notification_button")
+      ) {
+        Icon(Icons.Default.NotificationsActive, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+          text = if (adminState.isBusy) "Sending..." else "Send Notification",
+          fontWeight = FontWeight.ExtraBold
+        )
+      }
+    }
+
+    AdminSectionCard {
+      Text("Last Sent Broadcast", style = MaterialTheme.typography.titleSmall, color = EmeraldNeon)
+      if (lastNotification == null) {
+        Text("No admin broadcast sent yet.", color = TextMuted, fontSize = 12.sp)
+      } else {
+        Text(lastNotification.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+        Text(lastNotification.message, color = TextSecondary, fontSize = 12.sp)
+        Text(
+          text = "Target: ${lastNotification.targetTab} · Sent: ${lastNotification.sentAt}",
+          color = TextMuted,
+          fontSize = 11.sp
+        )
+      }
     }
   }
 }

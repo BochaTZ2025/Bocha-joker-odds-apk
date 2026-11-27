@@ -22,6 +22,7 @@ import androidx.work.WorkerParameters
 import com.example.MainActivity
 import com.example.R
 import com.example.data.local.SessionStore
+import com.example.data.model.AdminNotificationConfig
 import com.example.data.model.TipTabId
 import com.example.data.network.SupabaseApi
 import com.example.data.repository.BochaRepository
@@ -32,6 +33,7 @@ private const val TAG = "TipNotificationManager"
 private const val CHANNEL_ID = "bocha_new_tips_channel"
 private const val UNIQUE_WORK_NAME = "bocha_new_tips_poll"
 private const val NOTIFICATION_ID = 20261
+private const val BROADCAST_NOTIFICATION_ID = 20262
 
 object TipNotificationHelper {
   fun hasNotificationPermission(context: Context): Boolean {
@@ -64,11 +66,50 @@ object TipNotificationHelper {
     }
   }
 
+  fun showAdminBroadcastNotification(context: Context, broadcast: AdminNotificationConfig) {
+    if (broadcast.title.isBlank()) return
+    if (!hasNotificationPermission(context)) return
+
+    ensureNotificationChannel(context)
+
+    val intent = Intent(context, MainActivity::class.java).apply {
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+      putExtra(EXTRA_TARGET_TAB, broadcast.targetTab.ifBlank { TipTabId.FIVE_ODDS.id })
+    }
+    val pendingIntent = PendingIntent.getActivity(
+      context,
+      1,
+      intent,
+      PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    val bodyText = broadcast.message.ifBlank { "Tap to view today's latest VIP tips." }
+    val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+      .setSmallIcon(R.drawable.ic_notification_tips)
+      .setContentTitle(broadcast.title)
+      .setContentText(bodyText)
+      .setStyle(NotificationCompat.BigTextStyle().bigText(bodyText))
+      .setPriority(NotificationCompat.PRIORITY_HIGH)
+      .setAutoCancel(true)
+      .setContentIntent(pendingIntent)
+      .build()
+
+    try {
+      NotificationManagerCompat.from(context).notify(BROADCAST_NOTIFICATION_ID, notification)
+    } catch (se: SecurityException) {
+      Log.w(TAG, "Missing notification permission when posting broadcast", se)
+    }
+  }
+
   fun showNewTipsNotification(context: Context, result: NewTipsCheckResult) {
     if (!result.hasNewContent) return
     if (!hasNotificationPermission(context)) return
 
     ensureNotificationChannel(context)
+
+    result.adminBroadcast?.let { broadcast ->
+      showAdminBroadcastNotification(context, broadcast)
+    }
 
     val firstTip = result.newTips.firstOrNull()
     val firstCode = result.newSureCodes.firstOrNull()

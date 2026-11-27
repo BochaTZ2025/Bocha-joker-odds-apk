@@ -61,7 +61,6 @@ import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.model.BookingCodeEntry
 import com.example.data.model.TipTabId
-import com.example.data.model.UserSuggestion
 import com.example.ui.theme.BochaGreen
 import com.example.ui.theme.BorderEmerald
 import com.example.ui.theme.BorderSubtle
@@ -79,7 +78,7 @@ import com.example.ui.viewmodel.SlipAiState
 @Composable
 fun AdminAddPane(
   adminState: AdminUiState,
-  suggestions: List<UserSuggestion>,
+  editableSections: List<TipTabId> = TipTabId.editableSections,
   viewModel: BochaViewModel
 ) {
   var targetExpanded by remember { mutableStateOf(false) }
@@ -117,7 +116,7 @@ fun AdminAddPane(
           expanded = targetExpanded,
           onDismissRequest = { targetExpanded = false }
         ) {
-          TipTabId.editableSections.forEach { tab ->
+          editableSections.forEach { tab ->
             DropdownMenuItem(
               text = { Text("${tab.label} (${tab.id})") },
               onClick = {
@@ -342,60 +341,6 @@ fun AdminAddPane(
 
     // Manual Match / Divider Add
     ManualMatchFormCard(adminState.isBusy, viewModel)
-
-    // Member Suggestions Queue
-    AdminSectionCard {
-      Row(
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth()
-      ) {
-        Text("Member Suggestions Queue", style = MaterialTheme.typography.titleSmall, color = EmeraldNeon)
-        Text("${suggestions.size} pending", color = TextMuted, fontSize = 11.sp)
-      }
-      if (suggestions.isEmpty()) {
-        Text("No pending member suggestions.", color = TextMuted, fontSize = 12.sp)
-      } else {
-        suggestions.forEach { sug ->
-          Surface(
-            shape = RoundedCornerShape(8.dp),
-            color = ObsidianElevated,
-            border = BorderStroke(1.dp, BorderSubtle),
-            modifier = Modifier.fillMaxWidth()
-          ) {
-            Column(
-              verticalArrangement = Arrangement.spacedBy(6.dp),
-              modifier = Modifier.padding(10.dp)
-            ) {
-              Text("${sug.matchTeams} (${sug.targetTab})", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-              Text(
-                "${sug.leagueTag} · ${sug.pick} @ ${sug.odds} · by ${sug.submittedBy}",
-                color = TextMuted,
-                fontSize = 11.sp
-              )
-              Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                  onClick = { viewModel.approveSuggestion(sug) },
-                  colors = ButtonDefaults.buttonColors(containerColor = BochaGreen, contentColor = Color.White),
-                  contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                  modifier = Modifier.minimumInteractiveComponentSize()
-                ) {
-                  Text("Approve", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                }
-                OutlinedButton(
-                  onClick = { viewModel.dismissSuggestion(sug.id) },
-                  border = BorderStroke(1.dp, LostRed.copy(alpha = 0.5f)),
-                  contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                  modifier = Modifier.minimumInteractiveComponentSize()
-                ) {
-                  Text("Dismiss", color = LostRedSoft, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                }
-              }
-            }
-          }
-        }
-      }
-    }
   }
 }
 

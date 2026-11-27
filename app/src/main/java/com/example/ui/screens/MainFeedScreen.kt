@@ -34,7 +34,6 @@ import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Refresh
@@ -124,9 +123,9 @@ fun MainFeedScreen(
   val scope = rememberCoroutineScope()
   val snackbarHostState = remember { SnackbarHostState() }
 
-  LaunchedEffect(initialTabId) {
+  LaunchedEffect(initialTabId, uiState.allSections) {
     if (!initialTabId.isNullOrBlank()) {
-      viewModel.selectTab(TipTabId.fromId(initialTabId))
+      viewModel.selectTabById(initialTabId)
     }
   }
 
@@ -154,13 +153,13 @@ fun MainFeedScreen(
     drawerContent = {
       BochaDrawerSheet(
         activeTab = uiState.activeTab,
+        sections = uiState.allSections,
         community = uiState.globalConfigs.community,
         currentUserEmail = uiState.currentUserEmail,
         isAdmin = uiState.isAdmin,
         onSelectTab = viewModel::selectTab,
         onOpenLink = { url -> openExternalUrl(context, url) },
         onOpenAuth = { viewModel.openAuthModal() },
-        onOpenSuggest = viewModel::openSuggestModal,
         onOpenAdmin = viewModel::openAdminConsole,
         onOpenSettings = viewModel::openSettings,
         onSignOut = viewModel::signOut,
@@ -227,8 +226,8 @@ fun MainFeedScreen(
                   .statusBarsPadding()
               ) {
                 Spacer(modifier = Modifier.height(12.dp))
-                TipTabId.entries.forEach { tab ->
-                  val selected = tab == uiState.activeTab
+                uiState.allSections.forEach { tab ->
+                  val selected = tab.id == uiState.activeTab.id
                   NavigationRailItem(
                     selected = selected,
                     onClick = { viewModel.selectTab(tab) },
@@ -286,7 +285,6 @@ fun MainFeedScreen(
                 onHome = { viewModel.selectTab(TipTabId.FIVE_ODDS) },
                 onRefresh = viewModel::refreshCurrentTab,
                 onOpenSettings = viewModel::openSettings,
-                onSuggest = viewModel::openSuggestModal,
                 onAdmin = viewModel::openAdminConsole,
                 onSignOut = viewModel::signOut,
                 onAuth = { viewModel.openAuthModal() },
@@ -297,6 +295,7 @@ fun MainFeedScreen(
 
               if (!isWide) {
                 SectionTabsRow(
+                  sections = uiState.allSections,
                   activeTab = uiState.activeTab,
                   onSelect = viewModel::selectTab,
                   modifier = Modifier
@@ -320,7 +319,6 @@ fun MainFeedScreen(
                 },
                 onOpenLink = { url -> openExternalUrl(context, url) },
                 onRetry = viewModel::refreshCurrentTab,
-                onOpenSuggest = viewModel::openSuggestModal,
                 modifier = Modifier
                   .weight(1f)
                   .widthIn(max = 640.dp)
@@ -342,16 +340,6 @@ fun MainFeedScreen(
       onSwitchMode = viewModel::switchAuthMode,
       onSubmit = viewModel::submitAuth,
       onDismiss = viewModel::closeAuthModal
-    )
-  }
-
-  if (uiState.suggestModalOpen) {
-    SuggestMatchDialog(
-      isBusy = uiState.suggestBusy,
-      errorMessage = uiState.suggestError,
-      successMessage = uiState.suggestSuccess,
-      onSubmit = viewModel::submitSuggestion,
-      onDismiss = viewModel::closeSuggestModal
     )
   }
 
@@ -383,7 +371,6 @@ private fun BochaTopBar(
   onHome: () -> Unit,
   onRefresh: () -> Unit,
   onOpenSettings: () -> Unit,
-  onSuggest: () -> Unit,
   onAdmin: () -> Unit,
   onSignOut: () -> Unit,
   onAuth: () -> Unit,
@@ -490,25 +477,6 @@ private fun BochaTopBar(
       }
 
       if (uiState.currentUserEmail != null) {
-        Surface(
-          shape = RoundedCornerShape(8.dp),
-          color = Color(0x99121212),
-          border = BorderStroke(1.dp, BorderEmerald),
-          onClick = onSuggest,
-          modifier = Modifier
-            .minimumInteractiveComponentSize()
-            .testTag("top_suggest_button")
-        ) {
-          Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(8.dp)) {
-            Icon(
-              Icons.Default.Lightbulb,
-              contentDescription = "Suggest Match",
-              tint = EmeraldNeon,
-              modifier = Modifier.size(16.dp)
-            )
-          }
-        }
-
         if (uiState.isAdmin) {
           Surface(
             shape = RoundedCornerShape(8.dp),
@@ -579,6 +547,7 @@ private fun BochaTopBar(
 
 @Composable
 private fun SectionTabsRow(
+  sections: List<TipTabId>,
   activeTab: TipTabId,
   onSelect: (TipTabId) -> Unit,
   modifier: Modifier = Modifier
@@ -588,8 +557,8 @@ private fun SectionTabsRow(
     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 3.dp),
     modifier = modifier
   ) {
-    items(TipTabId.entries) { tab ->
-      val selected = tab == activeTab
+    items(sections, key = { it.id }) { tab ->
+      val selected = tab.id == activeTab.id
       Surface(
         shape = RoundedCornerShape(18.dp),
         color = if (selected) BochaGreen else Color.Black.copy(alpha = 0.40f),
@@ -621,7 +590,6 @@ private fun FeedContentBody(
   onShareCode: (String, String?) -> Unit,
   onOpenLink: (String) -> Unit,
   onRetry: () -> Unit,
-  onOpenSuggest: () -> Unit,
   modifier: Modifier = Modifier
 ) {
   Column(
@@ -701,45 +669,20 @@ private fun FeedContentBody(
           ?.joinToString(" | ") { "${it.bookmakerName.orEmpty()}: ${it.bookingCode.orEmpty()}" }
           .orEmpty()
 
-        if ((uiState.activeTab == TipTabId.SURE_CODES && allSureStr.isNotBlank()) || uiState.currentUserEmail != null) {
-          FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+        if (uiState.activeTab.id == TipTabId.SURE_CODES.id && allSureStr.isNotBlank()) {
+          Surface(
+            shape = RoundedCornerShape(18.dp),
+            color = BochaGreenBright,
+            onClick = { onCopyCode(allSureStr) },
+            modifier = Modifier.testTag("copy_all_sure_codes_button")
           ) {
-            if (uiState.activeTab == TipTabId.SURE_CODES && allSureStr.isNotBlank()) {
-              Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = BochaGreenBright,
-                onClick = { onCopyCode(allSureStr) },
-                modifier = Modifier.testTag("copy_all_sure_codes_button")
-              ) {
-                Row(
-                  verticalAlignment = Alignment.CenterVertically,
-                  modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
-                ) {
-                  Icon(Icons.Default.ContentCopy, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp))
-                  Spacer(modifier = Modifier.width(5.dp))
-                  Text("Copy All Sure Codes", color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold)
-                }
-              }
-            }
-
-            if (uiState.currentUserEmail != null) {
-              Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = BochaGreen,
-                onClick = onOpenSuggest,
-                modifier = Modifier.testTag("bulk_suggest_match_button")
-              ) {
-                Row(
-                  verticalAlignment = Alignment.CenterVertically,
-                  modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
-                ) {
-                  Icon(Icons.Default.Lightbulb, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp))
-                  Spacer(modifier = Modifier.width(5.dp))
-                  Text("Suggest Match", color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold)
-                }
-              }
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+            ) {
+              Icon(Icons.Default.ContentCopy, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp))
+              Spacer(modifier = Modifier.width(5.dp))
+              Text("Copy All Sure Codes", color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold)
             }
           }
         }
@@ -783,7 +726,7 @@ private fun FeedContentBody(
           }
 
           is TabLoadState.Success -> {
-            if (uiState.activeTab == TipTabId.SURE_CODES) {
+            if (uiState.activeTab.id == TipTabId.SURE_CODES.id) {
               if (state.sureCodes.isEmpty()) {
                 EmptyTipsPlaceholder(stringResource(R.string.empty_sure_codes))
               } else {
@@ -801,7 +744,7 @@ private fun FeedContentBody(
               } else {
                 TipsCompactTable(
                   tips = state.tips,
-                  showInFeedPromo = uiState.activeTab == TipTabId.FIVE_ODDS,
+                  showInFeedPromo = uiState.activeTab.id == TipTabId.FIVE_ODDS.id,
                   onClaimPromoClick = { onOpenLink(uiState.globalConfigs.shareLinks.register1) }
                 )
               }
@@ -825,7 +768,7 @@ private fun FeedContentBody(
         }
 
         Text(
-          text = if (uiState.activeTab == TipTabId.SURE_CODES) {
+          text = if (uiState.activeTab.id == TipTabId.SURE_CODES.id) {
             stringResource(R.string.footer_sure_codes)
           } else {
             stringResource(R.string.footer_good_luck)
