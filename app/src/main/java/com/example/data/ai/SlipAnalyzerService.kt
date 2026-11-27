@@ -3,7 +3,9 @@ package com.example.data.ai
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.net.Uri
+import android.os.Build
 import android.util.Log
 import com.example.data.model.ExtractedMatchDraft
 import com.example.data.model.SlipAnalysisResult
@@ -68,7 +70,7 @@ class SlipAnalyzerService(private val context: Context) {
 
     val bitmap = withContext(Dispatchers.IO) {
       decodeScaledBitmap(imageUri)
-    } ?: throw IllegalStateException("Could not decode the selected betting slip image.")
+    } ?: throw IllegalStateException("Could not decode the selected betting slip image. Please choose a JPG or PNG photo.")
 
     return try {
       val response = withTimeout(60_000L) {
@@ -132,23 +134,76 @@ class SlipAnalyzerService(private val context: Context) {
 
   private fun decodeScaledBitmap(uri: Uri): Bitmap? {
     val maxDim = 1600
-    val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    context.contentResolver.openInputStream(uri)?.use { stream ->
-      BitmapFactory.decodeStream(stream, null, boundsOpts)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+      try {
+        val source = ImageDecoder.createSource(context.contentResolver, uri)
+        return ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+          decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+          val w = info.size.width
+          val h = info.size.height
+          val largest = max(w, h)
+          if (w > 0 && h > 0 && largest > maxDim) {
+            val scale = maxDim.toFloat() / largest.toFloat()
+            decoder.setTargetSize(
+              max(1, (w * scale).roundToInt()),
+              max(1, (h * scale).roundToInt())
+            )
+          }
+        }
+      } catch (e: Exception) {
+        Log.w(TAG, "ImageDecoder failed, falling back to BitmapFactory", e)
+      }
     }
-    if (boundsOpts.outWidth <= 0 || boundsOpts.outHeight <= 0) return null
 
-    var sampleSize = 1
-    val largest = max(boundsOpts.outWidth, boundsOpts.outHeight)
-    while (largest / sampleSize > maxDim * 2) {
-      sampleSize *= 2
+    // Try seekable file descriptor first (avoids HeifDecoderImpl getSize stream issues)
+    try {
+      context.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
+        val fd = pfd.fileDescriptor
+        val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFileDescriptor(fd, null, boundsOpts)
+        if (boundsOpts.outWidth > 0 && boundsOpts.outHeight > 0) {
+          var sampleSize = 1
+          val largest = max(boundsOpts.outWidth, boundsOpts.outHeight)
+          while (largest / sampleSize > maxDim * 2) {
+            sampleSize *= 2
+          }
+          val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+          val raw = BitmapFactory.decodeFileDescriptor(fd, null, decodeOpts)
+          if (raw != null) {
+            return scaleDownIfNeeded(raw, maxDim)
+          }
+        }
+      }
+    } catch (e: Exception) {
+      Log.w(TAG, "FileDescriptor decode failed, trying InputStream", e)
     }
 
-    val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
-    val rawBitmap = context.contentResolver.openInputStream(uri)?.use { stream ->
-      BitmapFactory.decodeStream(stream, null, decodeOpts)
-    } ?: return null
+    return try {
+      val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+      context.contentResolver.openInputStream(uri)?.use { stream ->
+        BitmapFactory.decodeStream(stream, null, boundsOpts)
+      }
+      if (boundsOpts.outWidth <= 0 || boundsOpts.outHeight <= 0) return null
 
+      var sampleSize = 1
+      val largest = max(boundsOpts.outWidth, boundsOpts.outHeight)
+      while (largest / sampleSize > maxDim * 2) {
+        sampleSize *= 2
+      }
+
+      val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+      val rawBitmap = context.contentResolver.openInputStream(uri)?.use { stream ->
+        BitmapFactory.decodeStream(stream, null, decodeOpts)
+      } ?: return null
+
+      scaleDownIfNeeded(rawBitmap, maxDim)
+    } catch (e: Exception) {
+      Log.e(TAG, "BitmapFactory failed to decode $uri", e)
+      null
+    }
+  }
+
+  private fun scaleDownIfNeeded(rawBitmap: Bitmap, maxDim: Int): Bitmap {
     val w = rawBitmap.width
     val h = rawBitmap.height
     val currentMax = max(w, h)
@@ -157,8 +212,8 @@ class SlipAnalyzerService(private val context: Context) {
     val scale = maxDim.toFloat() / currentMax.toFloat()
     val scaled = Bitmap.createScaledBitmap(
       rawBitmap,
-      (w * scale).roundToInt(),
-      (h * scale).roundToInt(),
+      max(1, (w * scale).roundToInt()),
+      max(1, (h * scale).roundToInt()),
       true
     )
     if (scaled !== rawBitmap) {

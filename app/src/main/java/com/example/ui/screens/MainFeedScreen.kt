@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -71,6 +72,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -135,9 +137,16 @@ fun MainFeedScreen(
     }
   }
 
-  val bgUrl = remember(uiState.tabLoadState) {
+  val remoteBgUrl = remember(uiState.tabLoadState) {
     val metaBg = (uiState.tabLoadState as? TabLoadState.Success)?.metadata?.bgClass
-    if (isSafeHttpUrl(metaBg)) metaBg!! else SupabaseConfig.FALLBACK_BG_URL
+    if (isSafeHttpUrl(metaBg) &&
+      !metaBg!!.contains(".avif", ignoreCase = true) &&
+      !metaBg.contains(".heic", ignoreCase = true)
+    ) {
+      metaBg
+    } else {
+      null
+    }
   }
 
   ModalNavigationDrawer(
@@ -164,12 +173,20 @@ fun MainFeedScreen(
         .fillMaxSize()
         .background(ObsidianBg)
     ) {
-      AsyncImage(
-        model = bgUrl,
+      Image(
+        painter = painterResource(id = R.drawable.img_stadium_bg_1795763415269),
         contentDescription = null,
         contentScale = ContentScale.Crop,
         modifier = Modifier.fillMaxSize()
       )
+      if (remoteBgUrl != null) {
+        AsyncImage(
+          model = remoteBgUrl,
+          contentDescription = null,
+          contentScale = ContentScale.Crop,
+          modifier = Modifier.fillMaxSize()
+        )
+      }
       GradientStadiumScrim(modifier = Modifier.fillMaxSize())
 
       Scaffold(

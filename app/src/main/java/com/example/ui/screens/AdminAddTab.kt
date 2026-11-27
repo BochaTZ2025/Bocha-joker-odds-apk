@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.content.ActivityNotFoundException
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -89,6 +90,12 @@ fun AdminAddPane(
     viewModel.onSlipImageSelected(uri)
   }
 
+  val fallbackPickerLauncher = rememberLauncherForActivityResult(
+    contract = ActivityResultContracts.GetContent()
+  ) { uri ->
+    viewModel.onSlipImageSelected(uri)
+  }
+
   Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
     AdminSectionCard {
       ExposedDropdownMenuBox(
@@ -138,9 +145,17 @@ fun AdminAddPane(
 
       OutlinedButton(
         onClick = {
-          photoPickerLauncher.launch(
-            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-          )
+          try {
+            photoPickerLauncher.launch(
+              PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+            )
+          } catch (_: ActivityNotFoundException) {
+            try {
+              fallbackPickerLauncher.launch("image/*")
+            } catch (_: ActivityNotFoundException) {
+              viewModel.showToast("No photo picker app found on this device.", isError = true)
+            }
+          }
         },
         shape = RoundedCornerShape(10.dp),
         border = BorderStroke(1.5.dp, BorderEmerald),
@@ -193,7 +208,19 @@ fun AdminAddPane(
 
       when (val ai = adminState.slipAiState) {
         is SlipAiState.Ready -> Text(ai.statusMessage, color = EmeraldNeon, fontSize = 12.sp)
-        is SlipAiState.Error -> Text(ai.message, color = LostRedSoft, fontSize = 12.sp)
+        is SlipAiState.Error -> Surface(
+          shape = RoundedCornerShape(8.dp),
+          color = LostRed.copy(alpha = 0.16f),
+          border = BorderStroke(1.dp, LostRed.copy(alpha = 0.55f)),
+          modifier = Modifier.fillMaxWidth()
+        ) {
+          Text(
+            text = ai.message,
+            color = LostRedSoft,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(10.dp)
+          )
+        }
         else -> Unit
       }
 
